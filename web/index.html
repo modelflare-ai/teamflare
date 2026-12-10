@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#ffffff" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <title>Teamflare</title>
+    <script>
+      // Dark mode before the first paint; src/lib/theme.ts keeps it in step.
+      // In the frame on modelflare.dev/org, Modelflare's theme and colors
+      // apply (src/lib/host.ts); Modelflare starts in dark.
+      try {
+        var framed = window.self !== window.top
+        var t = framed
+          ? (document.cookie.match(/(?:^|; )vite-ui-theme=([^;]*)/) || [])[1] || 'dark'
+          : localStorage.getItem('teamflare.theme')
+        if (framed) document.documentElement.classList.add('mf-host')
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17181c')
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.tsx"></script>
+  </body>
+</html>

@@ -1,0 +1,81 @@
+---
+import '../styles/global.css'
+import { alternates, GITHUB_URL, INDEXABLE, SITE, type Dict } from '../i18n'
+
+interface Props {
+  t: Dict
+  title?: string
+  description?: string
+  /** Extra structured data for this page. */
+  schema?: Record<string, unknown>[]
+  noindex?: boolean
+}
+
+const { t, title = t.meta.title, description = t.meta.description, schema = [], noindex = false } = Astro.props
+const canonical = SITE + t.path
+const image = SITE + '/og.png'
+const software = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: 'Teamflare',
+  url: canonical,
+  description,
+  inLanguage: t.htmlLang,
+  applicationCategory: 'BusinessApplication',
+  operatingSystem: 'Linux, Docker',
+  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  codeRepository: GITHUB_URL,
+  offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
+}
+const graph = noindex ? [] : [software, ...schema]
+---
+
+<!doctype html>
+<html lang={t.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
+    {INDEXABLE && noindex && <meta name="robots" content="noindex" />}
+    {!noindex && <link rel="canonical" href={canonical} />}
+    {
+      !noindex &&
+        alternates.map((a) => <link rel="alternate" hreflang={a.hreflang} href={a.href} />)
+    }
+    {!noindex && <link rel="alternate" hreflang="x-default" href={SITE + '/'} />}
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    {INDEXABLE && <link rel="sitemap" href="/sitemap-index.xml" />}
+    <meta name="theme-color" content="#ffffff" />
+    <script is:inline>
+      // Dark mode before the first paint. The console on this site reads the same setting.
+      try {
+        var t = localStorage.getItem('teamflare.theme')
+        if (t === 'dark' || (t !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+          document.documentElement.classList.add('dark')
+          document.querySelector('meta[name="theme-color"]').setAttribute('content', '#17181c')
+        }
+      } catch (e) {}
+    </script>
+
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="Teamflare" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={image} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:locale" content={t.ogLocale} />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content={title} />
+    <meta name="twitter:description" content={description} />
+    <meta name="twitter:image" content={image} />
+
+    {graph.map((g) => <script is:inline type="application/ld+json" set:html={JSON.stringify(g)} />)}
+  </head>
+  <body>
+    <slot />
+  </body>
+</html>

@@ -1,0 +1,25 @@
+# docker compose -f deploy/docker-compose.yml up -d --build
+# The console listens on 127.0.0.1:8080. Put your HTTPS reverse proxy in front
+# of it: connecting to Modelflare needs the console's public https address.
+services:
+  teamflare:
+    build:
+      context: ..
+      dockerfile: deploy/Dockerfile
+    image: teamflare:local
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8080:8080"
+    environment:
+      # The address people open the console at. Sign-in redirects back to it.
+      TEAMFLARE_PUBLIC_URL: ${TEAMFLARE_PUBLIC_URL:-}
+      # Shown on Modelflare when you approve the connection.
+      TEAMFLARE_INSTANCE_NAME: ${TEAMFLARE_INSTANCE_NAME:-Teamflare}
+      # Optional: at least 32 characters. Without it the console generates one
+      # into the data volume on first start.
+      TEAMFLARE_SECRET_KEY: ${TEAMFLARE_SECRET_KEY:-}
+    volumes:
+      - teamflare-data:/data
+
+volumes:
+  teamflare-data:

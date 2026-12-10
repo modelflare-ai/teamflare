@@ -1,0 +1,43 @@
+name: Bug report / 问题报告
+description: Something in Teamflare does not work as expected. / Teamflare 的某个功能和预期不一致。
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Security problems go to [SECURITY.md](../blob/main/SECURITY.md), not here. Never paste keys, passwords or tokens.
+        安全问题请按 [SECURITY.md](../blob/main/SECURITY.md) 私下报告，不要发在这里。请勿粘贴 Key、密码或 Token。
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where / 在哪里
+      options:
+        - Hosted console (teamflare.dev/console or modelflare.dev/org) / 托管版
+        - Self-hosted / 自己部署
+        - Demo (teamflare.dev/guest) / 演示
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version or commit / 版本或提交
+      description: For self-hosting, the image tag or `git rev-parse --short HEAD`. / 自己部署的话，填镜像标签或 `git rev-parse --short HEAD`。
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened / 发生了什么
+      description: What you did, what you expected, and what you saw instead. / 你做了什么、期望看到什么、实际看到什么。
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: Steps to reproduce / 复现步骤
+      placeholder: |
+        1. Open …
+        2. Click …
+  - type: textarea
+    id: logs
+    attributes:
+      label: Logs or screenshots / 日志或截图
+      description: Remove keys, emails and company names first. / 先去掉 Key、邮箱和公司名。

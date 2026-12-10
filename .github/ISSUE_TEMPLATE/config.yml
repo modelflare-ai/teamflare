@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Security vulnerability / 安全漏洞
+    url: https://github.com/modelflare-ai/teamflare/security/advisories/new
+    about: Report it privately. / 请私下报告。
+  - name: Billing, balance or account questions / 账单、余额和账号问题
+    url: https://modelflare.dev/support-tickets
+    about: Questions about your Modelflare account go to Modelflare support. / Modelflare 账号相关的问题请找 Modelflare 客服。
+  - name: Commercial license / 商业授权
+    url: https://modelflare.dev/business-contact
+    about: To ship the console without the Powered by notice. / 需要去掉 Powered by 署名时联系我们。

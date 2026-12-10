@@ -1,0 +1,21 @@
+---
+import Logo from '../components/Logo.astro'
+import { dicts } from '../i18n'
+import Base from '../layouts/Base.astro'
+
+const t = dicts.en
+const zh = dicts.zh
+---
+
+<Base t={t} title={`${t.notFound.title} · Teamflare`} noindex>
+  <main class="flex min-h-screen flex-col items-center justify-center gap-4 px-5 text-center">
+    <a href="/" aria-label="Teamflare"><Logo /></a>
+    <h1 class="mt-6 text-2xl font-semibold">{t.notFound.title}</h1>
+    <p class="text-ink-soft">{t.notFound.body}</p>
+    <p class="text-ink-soft" lang="zh-CN">{zh.notFound.body}</p>
+    <div class="mt-4 flex gap-3 text-sm">
+      <a href="/" class="rounded-lg bg-ink px-4 py-2 font-medium text-surface">{t.notFound.home}</a>
+      <a href="/zh/" lang="zh-CN" class="rounded-lg border border-line px-4 py-2 font-medium">{zh.notFound.home}</a>
+    </div>
+  </main>
+</Base>

@@ -1,0 +1,389 @@
+---
+import { CONSOLE_URL, DEMO_URL, GITHUB_URL, MODELFLARE_APPLY_URL, type Dict } from '../i18n'
+import ConsoleMock from './ConsoleMock.astro'
+import GitHubMark from './GitHubMark.astro'
+import Icon from './Icon.astro'
+import type { IconName } from './icons'
+import LanguageMenu from './LanguageMenu.astro'
+import ThemeToggle from './ThemeToggle.astro'
+import Logo from './Logo.astro'
+
+interface Props {
+  t: Dict
+}
+const { t } = Astro.props
+const tools = ['Claude Code', 'Codex', 'Cursor', 'Cherry Studio']
+
+const esc = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+/** Renders code lines; text between § markers is highlighted with `mark`. */
+const codeHtml = (lines: string[], mark: string) =>
+  lines
+    .map((line) =>
+      line
+        .split('§')
+        .map((text, i) => (i % 2 === 1 ? `<mark class="${mark}">${esc(text)}</mark>` : esc(text)))
+        .join(''),
+    )
+    .join('\n')
+const sendHtml = codeHtml(t.masking.sendCode, 'rounded bg-[#dc3c3d]/25 px-1 text-[#ff9b9b]')
+const seeHtml = codeHtml(t.masking.seeCode, 'rounded bg-[#257de0]/25 px-1 text-[#9cc8ff]')
+const demoHref = `${DEMO_URL}/?lang=${t.htmlLang}`
+// Where a getting-started step's link goes (steps.paths[].steps[].link.to).
+const stepHref: Record<string, string> = {
+  apply: MODELFLARE_APPLY_URL,
+  console: CONSOLE_URL,
+  guide: `${GITHUB_URL}${t.setupGuide}`,
+}
+
+const kw = (s: string) => `<span class="text-[#ff9b7a]">${s}</span>`
+const str = (s: string) => `<span class="text-[#9cc8ff]">"${s}"</span>`
+const pluginCode = [
+  `${kw('func')} (Plugin) Manifest() plugin.Manifest {`,
+  `  ${kw('return')} plugin.Manifest{ID: ${str('usage-insights')}, Version: ${str('0.2.0')}}`,
+  `}`,
+  ``,
+  `${kw('func')} (Plugin) Register(r plugin.Router) {`,
+  `  r.Get(${str('summary')}, summary)`,
+  `}`,
+].join('\n')
+---
+
+<header class="sticky top-0 z-30 border-b border-line/70 bg-surface/80 backdrop-blur-md">
+  <nav class="mx-auto flex h-16 max-w-6xl items-center justify-between gap-4 px-5" aria-label="Main">
+    <a href={t.path} aria-label="Teamflare"><Logo /></a>
+    <div class="hidden items-center gap-7 text-sm text-ink-soft md:flex">
+      <a href="#features" class="hover:text-ink">{t.nav.features}</a>
+      <a href="#masking" class="hover:text-ink">{t.nav.masking}</a>
+      <a href="#plugins" class="hover:text-ink">{t.nav.plugins}</a>
+      <a href="#faq" class="hover:text-ink">{t.nav.faq}</a>
+    </div>
+    <div class="flex items-center gap-2 text-sm">
+      <ThemeToggle t={t} />
+      <LanguageMenu t={t} compact />
+      <a
+        href={GITHUB_URL}
+        class="hidden items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-ink-soft hover:bg-line-soft hover:text-ink sm:inline-flex"
+      >
+        <GitHubMark />
+        {t.nav.github}
+      </a>
+      <a href={CONSOLE_URL} class="rounded-lg px-2.5 py-1.5 text-ink-soft hover:bg-line-soft hover:text-ink">
+        {t.nav.signin}
+      </a>
+      <a href={demoHref} class="rounded-lg bg-ink px-3.5 py-2 font-medium text-surface hover:bg-ink-soft">
+        {t.nav.demo}
+      </a>
+    </div>
+  </nav>
+</header>
+
+<main>
+  <section class="relative overflow-hidden">
+    <div class="hero-glow absolute inset-0 -z-10"></div>
+    <div class="dot-grid absolute inset-0 -z-10"></div>
+    <div class="mx-auto max-w-6xl px-5 pt-16 pb-12 text-center sm:pt-24">
+      <p
+        class="inline-flex items-center gap-2 rounded-full border border-line bg-surface/80 px-3 py-1 text-xs font-medium text-ink-soft"
+      >
+        <span class="size-1.5 rounded-full bg-flare"></span>
+        {t.hero.eyebrow}
+      </p>
+      <h1 class="mx-auto mt-6 max-w-4xl text-4xl font-semibold tracking-tight text-balance sm:text-6xl sm:leading-[1.05]">
+        {t.hero.title}
+        <span class="block text-flare">{t.hero.titleAccent}</span>
+      </h1>
+      <p class="mx-auto mt-6 max-w-2xl text-base leading-7 text-pretty text-ink-soft sm:text-lg sm:leading-8">
+        {t.hero.subtitle}
+      </p>
+      <div class="mt-9 flex flex-wrap items-center justify-center gap-3">
+        <a
+          href={demoHref}
+          class="inline-flex items-center gap-2 rounded-xl bg-flare px-5 py-3 font-medium text-white shadow-[0_8px_24px_-8px_rgb(255_90_43/0.6)] hover:brightness-95"
+        >
+          {t.hero.primary}
+          <Icon name="arrow" class="size-4" />
+        </a>
+        <a
+          href={MODELFLARE_APPLY_URL}
+          class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 font-medium text-ink hover:border-ink/30"
+        >
+          {t.hero.apply}
+        </a>
+        <a
+          href={GITHUB_URL}
+          class="inline-flex items-center gap-2 rounded-xl border border-line bg-surface px-5 py-3 font-medium text-ink hover:border-ink/30"
+        >
+          <GitHubMark />
+          {t.hero.secondary}
+        </a>
+      </div>
+      <p class="mt-4 text-xs text-muted">{t.hero.note}</p>
+    </div>
+    <div class="mx-auto max-w-5xl px-5 pb-20">
+      <ConsoleMock t={t} />
+    </div>
+  </section>
+
+  <section class="border-y border-line bg-canvas">
+    <div class="mx-auto flex max-w-6xl flex-col items-center gap-4 px-5 py-8 text-center">
+      <p class="text-sm font-medium text-ink-soft">{t.tools.label}</p>
+      <ul class="flex flex-wrap justify-center gap-x-8 gap-y-2 text-[15px] font-semibold text-ink/70">
+        {tools.map((name) => <li>{name}</li>)}
+      </ul>
+      <p class="text-xs text-muted">{t.tools.models}</p>
+    </div>
+  </section>
+
+  <section id="features" class="scroll-mt-20">
+    <div class="mx-auto max-w-6xl px-5 py-24">
+      <div class="max-w-2xl">
+        <p class="text-sm font-semibold text-flare-ink">{t.features.eyebrow}</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t.features.title}</h2>
+        <p class="mt-4 text-lg text-ink-soft">{t.features.subtitle}</p>
+      </div>
+      <ul class="mt-12 grid gap-px overflow-hidden rounded-2xl border border-line bg-line sm:grid-cols-2 lg:grid-cols-3">
+        {
+          t.features.items.map((f) => (
+            <li class="bg-surface p-7">
+              <span class="inline-flex size-10 items-center justify-center rounded-xl bg-flare-soft text-flare-ink">
+                <Icon name={f.icon as IconName} />
+              </span>
+              <h3 class="mt-5 font-semibold">{f.title}</h3>
+              <p class="mt-2 text-sm leading-6 text-ink-soft">{f.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section id="masking" class="scroll-mt-20 bg-night text-white">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[1fr_1.1fr] lg:items-center">
+      <div>
+        <p class="inline-flex items-center gap-2 text-sm font-semibold text-flare">
+          <Icon name="shield" class="size-4" />
+          {t.masking.eyebrow}
+        </p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t.masking.title}</h2>
+        <p class="mt-5 leading-7 text-white/70">{t.masking.body}</p>
+        <ul class="mt-8 space-y-3">
+          {
+            t.masking.points.map((p) => (
+              <li class="flex gap-3 text-sm leading-6 text-white/85">
+                <Icon name="check" class="mt-0.5 size-4 shrink-0 text-flare" />
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+      <div class="space-y-3">
+        <figure class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <figcaption class="text-xs font-medium text-white/50">{t.masking.sendLabel}</figcaption>
+          <pre class="mt-3 overflow-x-auto font-mono text-[13px] leading-6 text-white/85"><code set:html={sendHtml}></code></pre>
+        </figure>
+        <div class="flex justify-center text-white/30">
+          <Icon name="arrow" class="size-5 rotate-90" />
+        </div>
+        <figure class="rounded-2xl border border-white/10 bg-white/[0.04] p-5">
+          <figcaption class="text-xs font-medium text-white/50">{t.masking.seeLabel}</figcaption>
+          <pre class="mt-3 overflow-x-auto font-mono text-[13px] leading-6 text-white/85"><code set:html={seeHtml}></code></pre>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <section id="start" class="scroll-mt-20">
+    <div class="mx-auto max-w-6xl px-5 py-24">
+      <p class="text-sm font-semibold text-flare-ink">{t.steps.eyebrow}</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t.steps.title}</h2>
+      <p class="mt-4 max-w-3xl leading-7 text-ink-soft">{t.steps.subtitle}</p>
+      <div class="mt-12 grid gap-6 lg:grid-cols-2">
+        {
+          t.steps.paths.map((path) => (
+            <div class="rounded-2xl border border-line p-7">
+              <div class="flex flex-wrap items-center gap-2">
+                <h3 class="text-lg font-semibold">{path.name}</h3>
+                {path.badge && (
+                  <span class="rounded-full bg-flare-soft px-2 py-0.5 text-xs font-medium text-flare-ink">
+                    {path.badge}
+                  </span>
+                )}
+              </div>
+              <p class="mt-2 text-sm leading-6 text-ink-soft">{path.body}</p>
+              <ol class="mt-7 space-y-6">
+                {path.steps.map((s, i) => (
+                  <li class="flex gap-4">
+                    <span class="pt-0.5 font-mono text-sm font-semibold text-flare">0{i + 1}</span>
+                    <div class="min-w-0 flex-1">
+                      <h4 class="font-medium">{s.title}</h4>
+                      <p class="mt-1 text-sm leading-6 text-ink-soft">{s.body}</p>
+                      {s.code && (
+                        <code class="mt-3 block rounded-lg bg-canvas px-3 py-2 font-mono text-[13px] text-ink ring-1 ring-line">
+                          <span class="text-faint select-none">$ </span>
+                          {s.code}
+                        </code>
+                      )}
+                      {s.link && (
+                        <a
+                          href={stepHref[s.link.to]}
+                          class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-flare-ink hover:underline"
+                        >
+                          {s.link.label}
+                          <Icon name="arrow" class="size-3.5" />
+                        </a>
+                      )}
+                    </div>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section id="plugins" class="scroll-mt-20 border-y border-line bg-canvas">
+    <div class="mx-auto grid max-w-6xl gap-12 px-5 py-24 lg:grid-cols-[0.9fr_1.1fr]">
+      <div>
+        <p class="text-sm font-semibold text-flare-ink">{t.plugins.eyebrow}</p>
+        <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t.plugins.title}</h2>
+        <p class="mt-5 leading-7 text-ink-soft">{t.plugins.body}</p>
+        <figure class="mt-8 overflow-hidden rounded-2xl border border-line bg-night">
+          <figcaption class="border-b border-white/10 px-4 py-2.5 font-mono text-[11px] text-white/50">
+            {t.plugins.codeLabel}
+          </figcaption>
+          <pre class="overflow-x-auto p-4 font-mono text-[13px] leading-6 text-white/85"><code set:html={pluginCode}></code></pre>
+        </figure>
+      </div>
+      <ul class="grid content-start gap-3 sm:grid-cols-2">
+        {
+          t.plugins.items.map((p) => (
+            <li class="rounded-2xl border border-line bg-surface p-5">
+              <div class="flex items-start justify-between gap-3">
+                <h3 class="font-semibold">{p.name}</h3>
+                <span
+                  class:list={[
+                    'shrink-0 rounded-full px-2 py-0.5 text-[11px] font-medium',
+                    p.status === 'included' ? 'bg-ok-soft text-ok' : 'bg-line-soft text-muted',
+                  ]}
+                >
+                  {p.status === 'included' ? t.plugins.included : t.plugins.soon}
+                </span>
+              </div>
+              <p class="mt-2 text-sm leading-6 text-ink-soft">{p.body}</p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section>
+    <div class="mx-auto max-w-6xl px-5 py-24">
+      <div class="grid gap-10 rounded-3xl border border-line p-8 sm:p-12 lg:grid-cols-[1.2fr_1fr] lg:items-center">
+        <div>
+          <p class="text-sm font-semibold text-flare-ink">{t.open.eyebrow}</p>
+          <h2 class="mt-3 text-3xl font-semibold tracking-tight sm:text-4xl">{t.open.title}</h2>
+          <p class="mt-5 leading-7 text-ink-soft">{t.open.body}</p>
+          <a
+            href={GITHUB_URL}
+            class="mt-8 inline-flex items-center gap-2 rounded-xl bg-ink px-5 py-3 font-medium text-surface hover:bg-ink-soft"
+          >
+            <GitHubMark />
+            {t.open.cta}
+          </a>
+        </div>
+        <ul class="space-y-4">
+          {
+            t.open.points.map((p) => (
+              <li class="flex items-center gap-3 rounded-xl bg-canvas px-4 py-3.5 text-sm font-medium">
+                <Icon name="check" class="size-4 text-ok" />
+                {p}
+              </li>
+            ))
+          }
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="faq" class="scroll-mt-20 border-t border-line">
+    <div class="mx-auto max-w-3xl px-5 py-24">
+      <h2 class="text-3xl font-semibold tracking-tight sm:text-4xl">{t.faq.title}</h2>
+      <div class="mt-10 divide-y divide-line border-y border-line">
+        {
+          t.faq.items.map((item) => (
+            <details class="group py-5">
+              <summary class="flex cursor-pointer list-none items-center justify-between gap-4 font-medium [&::-webkit-details-marker]:hidden">
+                {item.q}
+                <Icon name="plus" class="size-4 shrink-0 text-muted transition-transform group-open:rotate-45" />
+              </summary>
+              <p class="mt-3 leading-7 text-ink-soft">{item.a}</p>
+              {item.link && (
+                <a
+                  href={t.modelflare.home}
+                  class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-flare-ink hover:underline"
+                >
+                  {item.link}
+                  <Icon name="arrow" class="size-3.5" />
+                </a>
+              )}
+            </details>
+          ))
+        }
+      </div>
+    </div>
+  </section>
+
+  <section class="px-5 pb-24">
+    <div class="relative mx-auto max-w-6xl overflow-hidden rounded-3xl bg-night px-8 py-16 text-center text-white sm:py-20">
+      <div
+        class="absolute inset-0 bg-[radial-gradient(40rem_18rem_at_50%_120%,rgb(255_90_43/0.35),transparent_70%)]"
+      >
+      </div>
+      <div class="relative">
+        <h2 class="text-3xl font-semibold tracking-tight text-balance sm:text-4xl">{t.cta.title}</h2>
+        <p class="mx-auto mt-4 max-w-xl text-white/70">{t.cta.body}</p>
+        <a
+          href={demoHref}
+          class="mt-8 inline-flex items-center gap-2 rounded-xl bg-flare px-6 py-3 font-medium text-white hover:bg-[#ff7048]"
+        >
+          {t.cta.button}
+          <Icon name="arrow" class="size-4" />
+        </a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="border-t border-line">
+  <div class="mx-auto grid max-w-6xl gap-10 px-5 py-12 sm:grid-cols-[1.5fr_1fr_1fr]">
+    <div>
+      <Logo />
+      <p class="mt-3 max-w-xs text-sm text-muted">{t.footer.tagline}</p>
+      <div class="mt-5">
+        <LanguageMenu t={t} up />
+      </div>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">{t.footer.product}</h2>
+      <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+        <li><a href={demoHref} class="hover:text-ink">{t.footer.demo}</a></li>
+        <li><a href="#features" class="hover:text-ink">{t.nav.features}</a></li>
+        <li><a href="#plugins" class="hover:text-ink">{t.nav.plugins}</a></li>
+      </ul>
+    </div>
+    <div>
+      <h2 class="text-sm font-semibold">{t.footer.resources}</h2>
+      <ul class="mt-3 space-y-2 text-sm text-ink-soft">
+        <li><a href={GITHUB_URL} class="hover:text-ink">{t.footer.github}</a></li>
+        <li><a href={`${GITHUB_URL}/blob/main/LICENSE`} class="hover:text-ink">{t.footer.license}</a></li>
+        <li><a href={t.modelflare.home} class="hover:text-ink">{t.footer.modelflare}</a></li>
+        <li><a href={t.modelflare.enterprise} class="hover:text-ink">{t.footer.enterprise}</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="mx-auto max-w-6xl border-t border-line px-5 py-6 text-xs text-muted">{t.footer.copyright}</div>
+</footer>

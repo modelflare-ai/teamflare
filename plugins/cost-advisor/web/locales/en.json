@@ -1,0 +1,62 @@
+{
+  "nav": "Cost advisor",
+  "name": "Cost advisor",
+  "summary": "Finds money wasted in your own last 30 days of requests: cache rebuilds from returning to long conversations after a break, small requests on flagship models, idle keys. Savings are worked out from real usage.",
+  "title": "Cost advisor",
+  "description": "Every figure comes from the last 30 days of real requests and current model prices, never from a guessed share.",
+  "potential": "Could save over {{days}} days",
+  "ofSpend": "{{percent}} of {{spend}} spent in the same period",
+  "perPeriod": "per {{days}} days",
+  "noSaving": "Security, no direct saving",
+  "more": "and {{count}} more",
+  "method": "Cache rebuilds: requests that wrote more than {{minWrite}} tokens to the cache after the member had been away from that model longer than the cache lives (5 minutes, or 1 hour for 1-hour caching); the saving is what those tokens would have cost read from a warm cache (writes cost 1.25x the input price). Small requests: at most {{maxInput}} input and {{maxOutput}} output tokens; the saving is the exact price difference of the same tokens on the same vendor's balanced model.",
+  "severity": {
+    "high": "High impact",
+    "medium": "Worth fixing",
+    "low": "Low impact"
+  },
+  "actions": {
+    "departments": "Set models per department",
+    "keys": "Go to API keys",
+    "budget": "Adjust department budgets"
+  },
+  "kinds": {
+    "cache_rebuilds": {
+      "title_one": "{{count}} return to an expired long conversation rewrote it into the cache",
+      "title_other": "{{count}} returns to expired long conversations rewrote them into the cache",
+      "body": "{{members}} members carried on after the cache had expired, writing over {{minWrite}} tokens of conversation back into the cache each time at the cache-write price; those requests cost {{spend}} this period. Measured on Claude Code, such a message costs about 10x one in a fresh session. Tip: /compact before a break; once it has expired, /clear and restate the goal, what is done and what is next in three lines."
+    },
+    "small_on_flagship": {
+      "title": "{{requests}} small requests on {{model}} would cost less on {{alternative}}",
+      "body": "These requests had at most {{maxInput}} input and {{maxOutput}} output tokens and cost {{spend}} on {{model}}. The amount on the right is the difference for the same tokens on {{alternative}}. Simple questions like these rarely show a difference on a balanced model; departments that do not need flagship models can be limited to cheaper ones."
+    },
+    "idle_keys": {
+      "title_one": "1 key unused for {{days}} days",
+      "title_other": "{{count}} keys unused for {{days}} days",
+      "body": "Active keys nobody uses are credentials that can leak. Revoke them; people can create a new key in seconds when they need one."
+    },
+    "budget_pressure": {
+      "title": "{{department}} has used {{percent}}% of its budget",
+      "body": "{{used}} of {{limit}} spent. Raise the budget before people get cut off mid-task, or limit the department to cheaper models."
+    }
+  },
+  "none": "Nothing to save in the last 30 days.",
+  "options": {
+    "cache_rebuilds": {
+      "label": "Check for cache rebuilds"
+    },
+    "small_on_flagship": {
+      "label": "Check small requests on flagship models"
+    },
+    "idle_keys": {
+      "label": "Check for idle keys"
+    },
+    "budget_pressure": {
+      "label": "Check departments near their budget"
+    },
+    "names": {
+      "label": "Name people in findings",
+      "hint": "Off, findings show only counts and amounts. Worth turning off when every member can see this plugin."
+    }
+  }
+}

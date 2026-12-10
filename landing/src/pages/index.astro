@@ -1,0 +1,12 @@
+---
+import { faqSchema } from '../components/faqSchema'
+import Landing from '../components/Landing.astro'
+import { dicts } from '../i18n'
+import Base from '../layouts/Base.astro'
+
+const t = dicts.en
+---
+
+<Base t={t} schema={[faqSchema(t)]}>
+  <Landing t={t} />
+</Base>

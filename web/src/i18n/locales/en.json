@@ -1,0 +1,1380 @@
+{
+  "common": {
+    "range": "{{from}}–{{to}} of {{total}}",
+    "previous": "Previous page",
+    "next": "Next page",
+    "empty": "Nothing here yet",
+    "viewAll": "View all",
+    "all": "All",
+    "close": "Close",
+    "done": "Done",
+    "cancel": "Cancel",
+    "save": "Save",
+    "listSeparator": ", "
+  },
+  "errors": {
+    "generic": "Something went wrong. Please try again.",
+    "network": "Can't reach the server. Check your connection and try again.",
+    "pageNotFound": "This page doesn't exist.",
+    "not_found": "Not found.",
+    "guest_readonly": "This can’t be done in the demo. Open an enterprise account to use it.",
+    "classification_not_ready": "Request categories will appear once Modelflare starts labelling your requests.",
+    "not_implemented": "This isn't available yet.",
+    "internal": "Something went wrong on our side. Please try again.",
+    "unavailable": "This isn't available for connected companies yet.",
+    "signin_required": "Your session ended. Sign in again.",
+    "connection_revoked": "This console was disconnected on Modelflare. The owner can reconnect it.",
+    "upstream_error": "Modelflare didn't answer. Please try again in a moment.",
+    "connect_disabled": "This is the public demo, so it cannot connect a company.",
+    "already_connected": "This console is already connected.",
+    "insecure_instance_url": "Serve Teamflare over HTTPS, or set TEAMFLARE_PUBLIC_URL, before connecting.",
+    "owner_only": "Only the enterprise owner can do this.",
+    "save_failed": "Connected, but the console couldn't save the connection. Check the data directory and connect again.",
+    "cross_origin": "This request came from another site and was refused.",
+    "forbidden": "You don't have permission to do this.",
+    "member_not_found": "This member wasn't found.",
+    "department_not_found": "This department wasn't found.",
+    "invalid_department": "The department settings are invalid.",
+    "key_not_found": "This key wasn't found.",
+    "key_limit_reached": "This member already has the maximum number of keys.",
+    "key_protected": "This key belongs to Castaly and can’t be revoked, turned off or renamed here.",
+    "invalid_budget": "The budget is invalid.",
+    "budget_invalid": "The budget is invalid.",
+    "role_invalid": "That role cannot be assigned.",
+    "invite_email_invalid": "Enter a valid email address.",
+    "invite_email_registered": "This email already has a Modelflare account and cannot be invited as a managed member.",
+    "invite_email_pending": "An invitation to this email is already waiting.",
+    "invalid_request": "The request is invalid.",
+    "invalid_redaction_policy": "That rule is not valid. Check the pattern and try again.",
+    "teamflare_preview": "Teamflare is in private preview and isn't open to you yet.",
+    "key_prefix_invalid": "Use 2 to 16 letters or digits, starting with a letter.",
+    "key_prefix_reserved": "That key prefix is reserved. Choose another.",
+    "key_prefix_taken": "Another enterprise already uses that key prefix. Choose another.",
+    "already_member": "This account already belongs to an enterprise.",
+    "applicant_ineligible": "This account cannot open an enterprise.",
+    "application_pending": "This account has an enterprise application under review.",
+    "application_invalid": "Fill in the company name (2 to 128 characters).",
+    "hosted_console": "This console is part of Modelflare and cannot be disconnected.",
+    "member_keys_off": "Your company lets only its owner and admins create keys. Ask an admin for one.",
+    "no_company_sign_in": "Connect a company sign-in on the integrations page first.",
+    "import_overlaps": "These dates were already imported from the same source. Delete the earlier import first, or import only the dates not yet imported.",
+    "import_too_large": "This import is too large. Split the files by date and import them in batches.",
+    "invalid_import": "The import data is invalid. Choose the files again and retry.",
+    "key_locked": "This key is locked for a safety review. Contact Modelflare support.",
+    "invalid_ip": "The IP allowlist has an invalid entry. Use IP addresses or ranges such as 198.51.100.0/24.",
+    "demo_topup": "The demo can’t take payments. Once you open an enterprise account, top up and download invoices here.",
+    "demo_invoice": "The demo company's payments are made up, so there are no invoices to download.",
+    "invitation_not_found": "This invitation wasn't found.",
+    "invitation_not_pending": "This invitation was already accepted or revoked.",
+    "creation_not_found": "This creation wasn't found.",
+    "invoice_not_found": "This top-up has no invoice.",
+    "usage_classifier_key_invalid": "Pick an enterprise-wide key.",
+    "usage_classifier_model_invalid": "This model can't label requests. Pick a text model.",
+    "channel_error": "The channel refused: {{message}}",
+    "channel_reauthorize": "The sub2api approval has expired. Approve the console again under Settings → Self-built channels.",
+    "channel_token_rejected": "New API refused the access token. Check that it is valid and has the profile, API key and usage scopes.",
+    "channel_unreachable": "Cannot reach the channel. Check its address.",
+    "channel_unreadable": "The address does not answer like New API or sub2api. Check that it is the deployment's address.",
+    "channel_key_lost": "The channel made the key but the console could not find it. Look for a key named “teamflare-…” on the channel.",
+    "secret_unavailable": "sub2api shows a key only when it is made. Rotate the key to get a new one.",
+    "sub2api_needs_https": "sub2api sends approvals only to an https address. Open this console over https and try again.",
+    "sub2api_mcp_off": "This sub2api does not offer management access. Ask its operator to set MCP_PUBLIC_URL.",
+    "sub2api_read_only": "The approval is read-only. Approve again and leave “read-only” unchecked.",
+    "authorization_expired": "This approval expired. Start again from Settings.",
+    "access_denied": "The approval was declined on sub2api.",
+    "models_by_group": "sub2api limits a key by its group, not by model.",
+    "newapi_token_format": "Use a New API access token; it starts with nap_.",
+    "invalid_base_url": "Enter the deployment's address, such as https://api.example.com.",
+    "invalid_name": "Enter a name; a channel's is at most 40 characters.",
+    "invalid_group": "Choose one of the channel's groups.",
+    "model_not_allowed": "Your department does not use these models.",
+    "member_disabled": "Your account is disabled."
+  },
+  "guest": {
+    "banner": "You are looking around the demo workspace. {{company}} is a fictional company, and nothing you change here is saved. Switch between the admin and employee views at the bottom left.",
+    "connect": "Connect Modelflare",
+    "readonlyHint": "This can’t be done in the demo. Open an enterprise account to use it.",
+    "selfHost": "Deploy your own",
+    "start": "Sign in to the console",
+    "apply": "Get an enterprise account",
+    "adminView": "Admin view",
+    "memberView": "Employee view"
+  },
+  "connect": {
+    "title": "Connect your company",
+    "description": "Teamflare runs on Modelflare. Connecting takes about a minute and replaces the demo with your own data.",
+    "step1": "Sign in or sign up on modelflare.dev. No company account yet? Create one on the spot — it's ready immediately.",
+    "step2": "Confirm that this Teamflare may manage your company.",
+    "step3": "Come back here. Members, keys, usage and billing are now your own.",
+    "learnMore": "What is Teamflare?",
+    "start": "Start connecting",
+    "waiting": "Approve this code on Modelflare. A new tab should have opened; if not, use the link below.",
+    "code": "Connect code",
+    "openModelflare": "Open Modelflare to approve",
+    "polling": "Waiting for approval…",
+    "connected": "Connected. Signing you in…",
+    "denied": "The connection was declined on Modelflare.",
+    "expired": "The code expired before it was approved. Start again.",
+    "demoOnly": "This is the public demo, so it cannot connect a company. Deploy your own Teamflare to connect yours.",
+    "selfHost": "Deploy Teamflare",
+    "retry": "Try again"
+  },
+  "shell": {
+    "language": "Language",
+    "changeLanguage": "Change language",
+    "account": "Account menu",
+    "navigation": "Main navigation",
+    "demo": "Demo",
+    "menu": "Menu",
+    "backToModelflare": "Back to Modelflare",
+    "alsoOnTeamflare": "Also at teamflare.dev",
+    "alsoOnModelflare": "Also inside Modelflare",
+    "plugin": "Plugin",
+    "theme": "Theme",
+    "themeLight": "Light",
+    "themeDark": "Dark",
+    "themeSystem": "System",
+    "switchView": "View as"
+  },
+  "nav": {
+    "sections": {
+      "workspace": "Manage",
+      "usage": "Usage",
+      "insights": "Insights",
+      "security": "Security",
+      "settings": "Configure",
+      "me": "Me"
+    },
+    "overview": "Overview",
+    "members": "Members",
+    "departments": "Departments",
+    "keys": "API keys",
+    "usage": "Usage reports",
+    "logs": "Request logs",
+    "redaction": "Secret masking",
+    "audit": "Audit log",
+    "billing": "Billing",
+    "integrations": "Integrations",
+    "plugins": "Plugins",
+    "me": "My AI access",
+    "settings": "Settings",
+    "creations": "Creations"
+  },
+  "roles": {
+    "owner": "Owner",
+    "admin": "Admin",
+    "member": "Member"
+  },
+  "status": {
+    "active": "Active",
+    "disabled": "Disabled",
+    "revoked": "Revoked",
+    "expired": "Expired",
+    "exhausted": "Used up"
+  },
+  "budget": {
+    "unlimited": "No limit",
+    "monthly": "Resets monthly"
+  },
+  "overview": {
+    "title": "Overview",
+    "description": "How your company is using AI, at a glance.",
+    "balance": "Balance",
+    "runway": "About {{days}} days at the current pace",
+    "spend": "Spend, last {{days}} days",
+    "ofBudget": "of {{budget}} in department budgets",
+    "activeMembers": "Active members",
+    "activeMembersHint": "Used AI in the last 7 days",
+    "nearLimit": "Near budget limit",
+    "nearLimitHint": "Used 80% or more of their budget",
+    "nearLimitNone": "Everyone is within budget",
+    "dailySpend": "Daily spend",
+    "dailySpendHint": "Past year: {{total}} in all. Each square is a day; darker means more.",
+    "usageDetail": "Usage details",
+    "less": "Less",
+    "more": "More",
+    "redaction": "Secrets kept out of prompts",
+    "redactionHint": "Masked before requests reach the model",
+    "redactionCount": "in the last {{days}} days",
+    "topDepartments": "Spend by department",
+    "topModels": "Spend by model",
+    "byDays": "Last {{days}} days",
+    "modelTitle": "{{requests}} requests"
+  },
+  "members": {
+    "title": "Members",
+    "description": "Everyone in your company who uses AI, with their budget and spend.",
+    "sync": "Sync directory",
+    "invite": "Invite member",
+    "search": "Search name or email",
+    "department": "Department",
+    "allDepartments": "All departments",
+    "status": "Status",
+    "allStatuses": "All statuses",
+    "member": "Member",
+    "role": "Role",
+    "source": "Added via",
+    "budget": "Budget used",
+    "spend": "Spend (30 days)",
+    "lastActive": "Last active",
+    "sourceInvite": "Invitation",
+    "editBudget": "Edit budget",
+    "disable": "Disable",
+    "enable": "Enable",
+    "requests": "Requests (30 days)",
+    "joined": "Joined {{date}}",
+    "keys": "API keys",
+    "recentRequests": "Recent requests"
+  },
+  "departments": {
+    "title": "Departments",
+    "description": "Give each department a monthly budget and decide which models it can use.",
+    "create": "New department",
+    "manager_one": "Led by {{name}} · {{count}} member",
+    "manager_other": "Led by {{name}} · {{count}} members",
+    "edit": "Edit department",
+    "monthlyBudget": "Monthly budget",
+    "models": "Allowed models",
+    "allModels": "All models",
+    "viewMembers": "View members"
+  },
+  "keys": {
+    "title": "API keys",
+    "description": "Every key belongs to a member, so every request traces back to a person. Enterprise-wide keys are listed under the owner.",
+    "create": "Create key",
+    "status": "Status",
+    "name": "Name",
+    "key": "Key",
+    "member": "Member",
+    "created": "Created",
+    "lastUsed": "Last used",
+    "spend": "Spend (30 days)",
+    "idle": "Idle 30+ days",
+    "enterpriseWideOption": "Enterprise-wide (no member)",
+    "enterpriseWideHint": "For shared services such as a company bot or a pipeline. Its spend counts against the company, not a member or department, and members don't see it.",
+    "enterpriseWide": "Enterprise-wide",
+    "search": "Search name or key",
+    "selected": "{{count}} selected",
+    "copySelected": "Copy full keys",
+    "revokeSelected": "Revoke",
+    "clearSelection": "Clear",
+    "copiedKeys_one": "Copied {{count}} key as \"name: key\".",
+    "copiedKeys_other": "Copied {{count}} keys, one \"name: key\" per line.",
+    "selectPage": "Select all on this page",
+    "select": "Select {{name}}"
+  },
+  "usage": {
+    "title": "Usage reports",
+    "description": "Spend and tokens by department, member, model or day. Export any view as CSV for cost allocation.",
+    "period": "Period",
+    "lastDays": "Last {{days}} days",
+    "spend": "Spend",
+    "requests": "Requests",
+    "tokens": "Tokens",
+    "cacheHit": "Cache hit rate",
+    "cacheHitHint": "Share of prompt tokens served from cache",
+    "dailySpend": "Daily spend",
+    "breakdown": "Breakdown",
+    "groupBy": "Group by",
+    "groups": {
+      "day": "Day",
+      "member": "Member",
+      "department": "Department",
+      "model": "Model",
+      "week": "Week"
+    },
+    "export": "Export CSV",
+    "share": "Share",
+    "inputTokens": "Input tokens",
+    "outputTokens": "Output tokens",
+    "cacheTokens": "Cached tokens",
+    "lastYear": "Last year",
+    "weeklySpend": "Weekly spend",
+    "import": "Import history",
+    "importedSpend": "Earlier platform spend",
+    "importedSpendHint": "Plus {{amount}} imported from the earlier platform",
+    "includesImported_one": "Includes {{n}} imported request",
+    "includesImported_other": "Includes {{n}} imported requests",
+    "importedUser": "{{name}} (earlier platform)",
+    "series": {
+      "modelflare": "Modelflare",
+      "imported": "Imported history"
+    }
+  },
+  "usageImport": {
+    "title": "Import usage history",
+    "description": "Bring in usage from the platform you used before Modelflare, so usage reports show one continuous trend.",
+    "back": "Back to usage reports",
+    "source": "Exported from",
+    "sources": {
+      "newapi": "New API",
+      "sub2api": "sub2api",
+      "csv": "Other (CSV template)"
+    },
+    "new": {
+      "title": "New import",
+      "description": "Export the logs from your earlier platform. The browser sums them by day before uploading; the raw logs never leave your computer. Imported usage shows only in usage reports and never counts toward the balance, budgets or billing."
+    },
+    "guide": {
+      "newapi": {
+        "title": "Export from New API",
+        "step1": "Sign in to New API with an admin account and open Usage logs.",
+        "step2": "Pick a date range (at most 365 days per export) and click Export to download a CSV file. Any log type filter is fine; only consumption rows are imported.",
+        "step3": "For a longer history, export several ranges and choose all the files below at once.",
+        "self": "Export as an admin to cover the whole company; a regular user can only export their own logs.",
+        "old": "An older New API without an Export button: run this query on its database, save the result as CSV and upload it here.",
+        "copySql": "Copy SQL"
+      },
+      "sub2api": {
+        "title": "Export from sub2api",
+        "step1": "Sign in to the sub2api admin console with an admin account and open Usage records.",
+        "step2": "In the usage details, pick a date range and click Export Excel to download an .xlsx file.",
+        "step3": "For a longer history, export several ranges and choose all the files below at once."
+      },
+      "csv": {
+        "title": "Use our template for other platforms",
+        "step1": "Download the template. Each row is one request, or one person's total for one model on one day.",
+        "step2": "time (a date or date and time) and model are required, plus username or email. Leave other columns empty if you don't have them; an empty requests cell counts as one request.",
+        "step3": "Put cost in US dollars in cost_usd. If times carry no time zone, you choose the zone after selecting the file.",
+        "template": "Download CSV template"
+      }
+    },
+    "choose": "Choose exported files",
+    "reading_one": "Reading… {{n}} row so far",
+    "reading_other": "Reading… {{n}} rows so far",
+    "accept": {
+      "newapi": "One or more .csv files",
+      "sub2api": "One or more .xlsx files",
+      "csv": "One or more .csv files"
+    },
+    "fileErrors": {
+      "unrecognized": "{{file}} doesn't look like a {{source}} export. Check the source selected above and that the header row is unchanged.",
+      "not_xlsx": "{{file}} is not an Excel (.xlsx) file.",
+      "unsupported_zip": "{{file}} uses a compression this page can't read. Save it again as .xlsx in Excel or WPS and retry.",
+      "empty": "{{file}} is empty."
+    },
+    "files": "Files: {{files}}",
+    "facts": {
+      "range": "Dates",
+      "requests": "Requests",
+      "users": "Earlier platform users",
+      "models": "Models",
+      "cost": "Earlier platform spend"
+    },
+    "skipped": {
+      "type_one": "Skipped {{n}} row that isn't consumption (top-ups, admin actions).",
+      "type_other": "Skipped {{n}} rows that aren't consumption (top-ups, admin actions).",
+      "time_one": "Skipped {{n}} row whose time couldn't be read.",
+      "time_other": "Skipped {{n}} rows whose time couldn't be read.",
+      "old_one": "{{n}} request is more than {{days}} days old or in the future and won't be imported.",
+      "old_other": "{{n}} requests are more than {{days}} days old or in the future and won't be imported."
+    },
+    "noCost": "The files have no cost column, so only requests and tokens are imported.",
+    "fileZone": {
+      "label": "Time zone of the times in the files",
+      "newapi": "New API writes times in the time zone of the computer that exported them, usually your company's.",
+      "hint": "The times in the files have no time zone. Choose the zone they are in."
+    },
+    "rate": {
+      "cny": "Yuan per US dollar",
+      "other": "{{symbol}} per US dollar",
+      "hint": "The earlier platform converted dollars at the exchange rate in its settings. Enter the same rate to convert back.",
+      "quota": "Quota units per US dollar",
+      "quotaHint": "New API defaults to 500,000 units per dollar. If it was changed, use the value in its operation settings.",
+      "required": "Enter the conversion rate above to import."
+    },
+    "map": {
+      "title": "Whose usage is it",
+      "description": "Members are matched by email and name. Choose the rest by hand. For someone who hasn't joined yet, enter their email: their history moves to them once they join with it. Usage nobody owns still counts in totals and models.",
+      "noUserColumn": "The files have no user column; all usage counts as one account.",
+      "user": "Earlier platform user",
+      "owner": "Member",
+      "ownerOf": "Member for {{name}}",
+      "noMember": "No member",
+      "email": "Member email",
+      "emailPlaceholder": "Email of a future member (optional)"
+    },
+    "selfUser": "Earlier platform account",
+    "tooMany": "{{n}} daily rows is more than one import takes ({{max}}). Split the files by date and import them in batches.",
+    "submit": "Import",
+    "saving": "Importing…",
+    "done_one": "Imported {{n}} request.",
+    "done_other": "Imported {{n}} requests.",
+    "viewReport": "See the last year in usage reports",
+    "sample": {
+      "hint": "This is the demo: try an import with a made-up New API export, the demo company's usage in the three months before it moved to Modelflare.",
+      "button": "Try a sample file"
+    },
+    "list": {
+      "title": "Imports",
+      "description": "Deleting an import removes its usage from the reports. Imports from the same source can't overlap in time; delete the old one before importing the same dates again.",
+      "source": "Source",
+      "by": "Imported by",
+      "delete": "Delete",
+      "confirmTitle": "Delete this import?",
+      "confirmDescription": "Its usage will be removed from the reports. You can import the files again later."
+    },
+    "users": {
+      "title": "Earlier platform users",
+      "description": "Changing a member here moves that person's imported history in the reports right away.",
+      "save": "Save"
+    }
+  },
+  "logs": {
+    "title": "Request logs",
+    "description": "Every request with who sent it, which model answered and what it cost.",
+    "status": "Status",
+    "statuses": {
+      "ok": "Succeeded",
+      "error": "Failed",
+      "blocked": "Blocked"
+    },
+    "privacy": "Only metadata is kept, never the request or the reply",
+    "time": "Time",
+    "member": "Member",
+    "model": "Model",
+    "client": "Tool",
+    "input": "Input",
+    "cached": "Cached",
+    "output": "Output",
+    "tokens": "Tokens in / out",
+    "cost": "Cost",
+    "latency": "Latency",
+    "ms": "{{ms}} ms",
+    "masked_one": "{{count}} masked",
+    "masked_other": "{{count}} masked"
+  },
+  "redaction": {
+    "title": "Secret masking",
+    "description": "API keys, passwords and personal data are swapped for placeholders before a request reaches the model, then put back in the reply. Admins turn it on or off in Settings; when on, it covers every member.",
+    "actions": {
+      "mask": "Mask",
+      "warn": "Warn",
+      "block": "Block",
+      "off": "Off"
+    },
+    "kinds": {
+      "api_key": {
+        "name": "API keys",
+        "description": "Cloud, model-provider, GitHub, Stripe, Slack and Modelflare keys",
+        "example": "sk-ant-…, AKIA…, ghp_…"
+      },
+      "private_key": {
+        "name": "Private keys",
+        "description": "SSH, RSA and other PEM private keys",
+        "example": "-----BEGIN … PRIVATE KEY-----"
+      },
+      "jwt": {
+        "name": "Tokens",
+        "description": "JWTs and bearer tokens",
+        "example": "eyJhbGciOi…"
+      },
+      "password": {
+        "name": "Passwords",
+        "description": "Passwords in .env files, configs and scripts",
+        "example": "DB_PASSWORD=…"
+      },
+      "connection_string": {
+        "name": "Connection strings",
+        "description": "Database and service URLs with credentials",
+        "example": "postgres://user:…@host"
+      },
+      "email": {
+        "name": "Email addresses",
+        "description": "Customer and colleague email addresses",
+        "example": "jane@acme.com"
+      },
+      "phone": {
+        "name": "Phone numbers",
+        "description": "Mobile and landline numbers",
+        "example": "+1 415 555 0199"
+      },
+      "id_number": {
+        "name": "ID numbers",
+        "description": "National ID and passport numbers that pass a checksum",
+        "example": "1101…1234"
+      },
+      "bank_card": {
+        "name": "Card numbers",
+        "description": "Bank card numbers that pass the Luhn check",
+        "example": "6222 …"
+      },
+      "custom": {
+        "name": "Custom rules",
+        "description": "Words and patterns your company adds",
+        "example": "—"
+      }
+    },
+    "how": {
+      "title": "How it works",
+      "description": "Employees don't install anything. Every tool that uses a company key is covered.",
+      "step1": "What the employee sends",
+      "step2": "What the model sees",
+      "step3": "What comes back",
+      "step3Body": "The reply mentions the placeholder; Modelflare puts the real value back before it reaches the employee, including in streamed text and tool calls, so code agents keep working.",
+      "memory": "Real values are held in memory only and never written to disk or logs.",
+      "cache": "The same value always gets the same placeholder, so prompt caching keeps working.",
+      "failClosed": "If masking can't run, the request is refused rather than sent unmasked."
+    },
+    "stats": {
+      "mask": "Masked",
+      "warn": "Warned",
+      "block": "Blocked",
+      "period": "Last 30 days",
+      "byKind": "What was found"
+    },
+    "policy": {
+      "title": "Policy",
+      "description": "Choose what happens for each kind of sensitive value.",
+      "kind": "Kind",
+      "example": "Looks like",
+      "action": "Action",
+      "custom": "Custom",
+      "customHint": "Added by your company",
+      "neverMask": "Never masked:",
+      "addRule": "Add custom rule",
+      "addRuleDescription": "Mask, warn about or block a word, a phrase or an RE2 regular expression in every request.",
+      "ruleLabel": "Name",
+      "rulePattern": "Word or pattern",
+      "rulePatternHint": "For example Project Aurora or NW-CUST-\\d{6}. Matching is case-sensitive.",
+      "removeRule": "Remove rule",
+      "neverMaskAdd": "Add value",
+      "neverMaskNone": "none",
+      "neverMaskRemove": "Mask {{value}} again",
+      "neverMaskDescription": "Requests send this value as it is, for example a public test key. Modelflare keeps only a hash and a short preview.",
+      "neverMaskValue": "Value"
+    },
+    "events": {
+      "title": "Recent detections",
+      "description": "Only the kind and a masked preview are recorded.",
+      "time": "Time",
+      "member": "Member",
+      "kind": "Kind",
+      "preview": "Preview",
+      "client": "Tool",
+      "count": "Values",
+      "action": "Action"
+    }
+  },
+  "audit": {
+    "title": "Audit log",
+    "description": "Every administrative change, who made it and when.",
+    "time": "Time",
+    "actor": "By",
+    "action": "Action",
+    "target": "Target",
+    "actions": {
+      "redaction": {
+        "policy_updated": "Updated the masking policy"
+      },
+      "budget": {
+        "updated": "Changed a budget"
+      },
+      "member": {
+        "synced": "Added a member from the directory",
+        "invited": "Invited a member",
+        "offboarded": "Offboarded a member"
+      },
+      "topup": {
+        "paid": "Topped up the balance"
+      },
+      "key": {
+        "created": "Created a key",
+        "revoked": "Revoked keys",
+        "updated": "Changed a key"
+      },
+      "department": {
+        "models_updated": "Changed allowed models",
+        "created": "Created a department"
+      },
+      "alert": {
+        "updated": "Changed the low-balance alert"
+      },
+      "role": {
+        "updated": "Changed a role"
+      },
+      "integration": {
+        "connected": "Connected an integration"
+      },
+      "settings": {
+        "features_updated": "Changed gateway features"
+      },
+      "usage_import": {
+        "created": "Imported usage history",
+        "deleted": "Deleted imported usage history"
+      }
+    }
+  },
+  "billing": {
+    "title": "Billing",
+    "description": "One balance for the whole company. Payments and invoices are handled by Modelflare.",
+    "topup": "Top up",
+    "balance": "Balance",
+    "avgDaily": "Average daily spend",
+    "avgDailyHint": "Last 30 days",
+    "alert": "Low-balance alert",
+    "alertHint": "Admins are notified below this amount",
+    "editAlert": "Change",
+    "history": "Top-ups",
+    "historyHint": "Card payments come with an invoice.",
+    "time": "Date",
+    "method": "Method",
+    "status": "Status",
+    "amount": "Amount",
+    "invoice": "Invoice",
+    "download": "Download invoice",
+    "methods": {
+      "card": "Card",
+      "crypto": "Crypto",
+      "alipay": "Alipay",
+      "wechat": "WeChat Pay"
+    },
+    "statuses": {
+      "paid": "Paid"
+    }
+  },
+  "integrations": {
+    "title": "Integrations",
+    "description": "Sign in with your company account, sync your org chart, and send alerts where your team already works.",
+    "categories": {
+      "login": {
+        "title": "Single sign-on",
+        "description": "How admins and employees sign in to Teamflare."
+      },
+      "directory": {
+        "title": "Directory sync",
+        "description": "New hires get access automatically; leavers lose it the moment they're removed."
+      },
+      "notify": {
+        "title": "Notifications",
+        "description": "Budget, balance and security alerts."
+      }
+    },
+    "protocols": {
+      "modelflare": "Your Modelflare account",
+      "okta": "OIDC · SCIM",
+      "entra": "OIDC · SCIM",
+      "google": "OIDC · Directory API",
+      "oidc": "Authing, Keycloak and any OIDC provider",
+      "saml": "Any SAML 2.0 provider",
+      "feishu": "Feishu Open Platform",
+      "lark": "Lark Open Platform",
+      "wecom": "WeCom",
+      "dingtalk": "DingTalk Open Platform",
+      "scim": "Push from any SCIM 2.0 directory",
+      "ldap": "On-premises directories",
+      "email": "To every admin",
+      "webhook": "Signed JSON to your endpoint",
+      "slack": "Channel alerts",
+      "teams": "Channel alerts"
+    },
+    "regions": {
+      "global": "Global",
+      "cn": "China"
+    },
+    "synced_one": "{{count}} person synced {{time}}",
+    "synced_other": "{{count}} people synced {{time}}",
+    "connected": "Connected",
+    "available": "Not connected",
+    "connect": "Connect",
+    "modelflare": {
+      "consoleUrl": "Console address",
+      "consoleUrlHint": "Share it with your company. Everyone signs in here; employees see their own keys and usage.",
+      "companyUrl": "Company sign-in address",
+      "companyUrlHint": "Colleagues synced from your directory sign in here with their company account. Everyone else can also use this console inside Modelflare."
+    },
+    "settings": "Settings",
+    "settingsTitle": "{{name}} settings",
+    "connectTitle": "Connect {{name}}",
+    "optional": "(optional)",
+    "secretSaved": "Saved. Leave blank to keep it.",
+    "remove": "Disconnect",
+    "removeConfirm": "Disconnect {{name}}? Nothing else changes.",
+    "ownerOnly": "Only the owner can change sign-in and directory settings.",
+    "syncNow": "Sync now",
+    "syncing": "Syncing…",
+    "syncFailed": "Last sync failed",
+    "deliveryFailed": "Last alert failed to send",
+    "test": "Send test",
+    "testSent": "Test alert sent.",
+    "lastRun": "Last sync {{time}}",
+    "runCounts": "{{people}} people listed · {{created}} added · {{linked}} linked · {{updated}} updated · {{disabled}} disabled · {{enabled}} re-enabled",
+    "newToken": "New token",
+    "token": "Bearer token",
+    "tokenTitle": "Copy the token now",
+    "tokenDescription": "Paste the URL and token into {{name}}'s provisioning settings. The token is shown only this once; a new one replaces it.",
+    "tokenAfterConnect": "A bearer token for your directory is shown once you connect.",
+    "shows": {
+      "redirect_uri": "Redirect URI",
+      "saml_acs": "ACS URL",
+      "saml_entity_id": "SP Entity ID",
+      "saml_metadata": "SP metadata URL",
+      "scim_url": "SCIM base URL"
+    },
+    "fields": {
+      "domain": "Okta domain",
+      "client_id": "Client ID",
+      "client_secret": "Client secret",
+      "tenant_id": "Tenant ID",
+      "issuer": "Issuer URL",
+      "metadata_url": "IdP metadata URL",
+      "metadata_xml": "IdP metadata XML",
+      "app_id": "App ID",
+      "app_secret": "App secret",
+      "corp_id": "Corp ID",
+      "agent_id": "Agent ID",
+      "secret": "Secret",
+      "service_account_json": "Service account key (JSON)",
+      "admin_email": "Admin email to act as",
+      "url": "URL",
+      "bind_dn": "Bind DN",
+      "bind_password": "Bind password",
+      "base_dn": "Base DN",
+      "user_filter": "User filter",
+      "id_attribute": "ID attribute",
+      "smtp_host": "SMTP host",
+      "smtp_port": "SMTP port",
+      "smtp_username": "SMTP username",
+      "smtp_password": "SMTP password",
+      "from": "From address",
+      "to": "Send to",
+      "signing_secret": "Signing secret",
+      "webhook_url": "Webhook URL",
+      "language": "Message language"
+    },
+    "options": {
+      "en": "English",
+      "zh-CN": "简体中文"
+    },
+    "hints": {
+      "any": {
+        "to": "Separate addresses with commas. Leave blank to send to every owner and admin.",
+        "signing_secret": "Set it to have messages signed."
+      },
+      "google": {
+        "domain": "Only accounts in this Google Workspace domain can sign in.",
+        "admin_email": "A Workspace admin; the service account reads the directory on their behalf."
+      },
+      "okta": {
+        "domain": "For example acme.okta.com"
+      },
+      "ldap": {
+        "url": "ldaps://, or ldap:// with StartTLS. Plain connections are refused."
+      },
+      "webhook": {
+        "url": "Each alert is POSTed as JSON, signed in the X-Teamflare-Signature header."
+      }
+    },
+    "guides": {
+      "login": {
+        "default": "Create an app in your identity provider with the redirect URI below, then paste its credentials. Employees then sign in with their company account; anyone who is not a member is turned away.",
+        "saml": "Add Teamflare to your identity provider with the values below, then paste its metadata URL or XML. The provider must send the email address."
+      },
+      "directory": {
+        "default": "Teamflare reads the directory every hour. New people get an account, changes are applied, and people who left are disabled at once, so their keys stop working.",
+        "okta": "Okta pushes changes with SCIM. Paste the URL and the token shown after connecting into the app's provisioning settings.",
+        "entra": "Entra ID pushes changes with SCIM. Paste the URL and the token shown after connecting into the enterprise app's provisioning settings.",
+        "scim": "Any SCIM 2.0 directory can push changes. Paste the URL and the token shown after connecting into its provisioning settings."
+      },
+      "notify": {
+        "default": "Alerts for a low balance, budgets at 80% and 100%, requests blocked for sensitive data, and directory sync problems."
+      }
+    }
+  },
+  "pluginsPage": {
+    "title": "Plugins",
+    "description": "Everything in Teamflare is a plugin — including the built-in pages. Add what you need, or write your own.",
+    "installed": "Installed",
+    "free": "Free",
+    "open": "Open",
+    "upcoming": "Coming soon",
+    "soon": "Soon",
+    "catalog": {
+      "ai-assistant": {
+        "name": "Company AI assistant",
+        "summary": "A private chat app for everyone, not just engineers. Sign in with the company account; conversations stay on your servers."
+      },
+      "devtools-setup": {
+        "name": "One-command tool setup",
+        "summary": "Set up Claude Code, Codex, Cursor and Cherry Studio with the right key and models in one command."
+      },
+      "im-bots": {
+        "name": "Chat bots",
+        "summary": "Ask AI right inside Feishu, WeCom, DingTalk, Slack or Teams. Usage counts against each person's budget."
+      },
+      "anomaly-guard": {
+        "name": "Anomaly and leak guard",
+        "summary": "Freezes a key on sudden spend spikes, unfamiliar IPs or overnight bursts, and tells an admin."
+      },
+      "finance-sync": {
+        "name": "Finance sync",
+        "summary": "Internal bills by department, project or cost center, pushed to your finance or expense system."
+      },
+      "compliance-archive": {
+        "name": "Compliance archive",
+        "summary": "Keep requests and replies encrypted in your own object storage, searchable for audits."
+      },
+      "adoption-report": {
+        "name": "AI adoption report",
+        "summary": "Adoption by team over time, side by side with output from GitHub, GitLab or Jira."
+      }
+    },
+    "build": {
+      "title": "Write your own plugin",
+      "body": "A plugin is a folder of source code: a Go package for the API and a React module for the pages. Drop it into plugins/, add one line to each registry, rebuild.",
+      "link": "Plugin guide"
+    },
+    "off": "Off",
+    "installedHint": "Click a card to set it up: on or off, who sees it, and its own options.",
+    "on": "On",
+    "access": {
+      "admins": "Owners and admins only",
+      "everyone": "Everyone",
+      "departments": "Members of chosen departments"
+    },
+    "accessShort": {
+      "admins": "Admins only",
+      "everyone": "Everyone",
+      "departments_one": "{{count}} department",
+      "departments_other": "{{count}} departments"
+    },
+    "dialog": {
+      "enabled": "Plugin on",
+      "enabledHint": "Off, the plugin leaves everyone’s sidebar and its pages and API stop. Its settings are kept; turn it back on at any time.",
+      "access": "Who can see it",
+      "accessHint": "Owners and admins always can. You can also open it to every member, or to a few departments.",
+      "sharedData": "Members it is shared with see the same company-wide data as admins. Turn off names below if they should not see who is who.",
+      "options": "Options"
+    }
+  },
+  "connectors": {
+    "modelflare": "Modelflare",
+    "okta": "Okta",
+    "entra": "Microsoft Entra ID",
+    "google": "Google Workspace",
+    "oidc": "OIDC",
+    "saml": "SAML 2.0",
+    "feishu": "Feishu",
+    "lark": "Lark",
+    "wecom": "WeCom",
+    "dingtalk": "DingTalk",
+    "scim": "SCIM 2.0",
+    "ldap": "LDAP / AD",
+    "email": "Email",
+    "webhook": "Webhook",
+    "slack": "Slack",
+    "teams": "Microsoft Teams"
+  },
+  "clients": {
+    "claude-code": "Claude Code",
+    "codex": "Codex",
+    "cursor": "Cursor",
+    "cherry-studio": "Cherry Studio",
+    "api": "Scripts and other",
+    "cline": "Cline",
+    "roo-code": "Roo Code",
+    "kilo-code": "Kilo Code",
+    "opencode": "OpenCode",
+    "continue": "Continue",
+    "aider": "Aider",
+    "chatbox": "Chatbox",
+    "lobe-chat": "LobeChat",
+    "open-webui": "Open WebUI",
+    "usage-labels": "Usage labeling",
+    "channel": "Self-built channels"
+  },
+  "auth": {
+    "signIn": "Sign in with Modelflare",
+    "signOut": "Sign out",
+    "title": "Sign in to {{company}}",
+    "description": "This console is connected to your company on Modelflare. Sign in with your company account or your Modelflare account.",
+    "errors": {
+      "generic": "Signing in didn't work. Please try again.",
+      "access_denied": "Signing in was cancelled.",
+      "expired": "The sign-in took too long. Please try again.",
+      "upstream_error": "Modelflare didn't answer. Please try again in a moment.",
+      "connection_revoked": "This console was disconnected on Modelflare. Ask the owner to reconnect it.",
+      "not_a_member": "Your account isn't a member of this company on Modelflare. Ask an admin to add you.",
+      "sso_failed": "Your company sign-in didn't work. Please try again, or ask an admin to check the sign-in settings.",
+      "sso_unavailable": "This sign-in option is no longer set up.",
+      "teamflare_preview": "Teamflare is in private preview and isn't open to your enterprise yet.",
+      "company_only": "Your company requires its own sign-in for this console. Sign in with your company account."
+    },
+    "signInWith": "Sign in with {{provider}}",
+    "descriptionCompany": "Sign in with your company account.",
+    "ownerSignIn": "Owner? Sign in with Modelflare",
+    "goCompany": "Sign in with your company account",
+    "hosted": {
+      "title": "Sign in to your company console",
+      "description": "Owners, admins and employees all sign in with their Modelflare account to reach their company’s Teamflare console.",
+      "noAccount": "No Modelflare account yet?",
+      "signUp": "Sign up",
+      "demo": "Look around the demo first",
+      "firstTime": "New to Teamflare?",
+      "steps": {
+        "signUp": {
+          "title": "Create a Modelflare account",
+          "hint": "All you need is an email address. Your first sign-in after that opens the enterprise application.",
+          "link": "Sign up"
+        },
+        "apply": {
+          "title": "Apply for an enterprise account",
+          "hint": "Tell us about your company. Once approved, you are its owner.",
+          "link": "Apply"
+        },
+        "signIn": {
+          "title": "Sign in here, or use it on Modelflare",
+          "hint": "The Enterprise console on modelflare.dev is this same console; use whichever you like. Then invite your team, set department budgets and hand out keys.",
+          "link": "Open on Modelflare"
+        }
+      },
+      "memberTitle": "Joining your company’s console?",
+      "memberHint": "You don’t need an enterprise account. Ask an admin to invite you from the console, follow the invitation email, then sign in with your Modelflare account."
+    }
+  },
+  "forms": {
+    "budgetMode": "Budget",
+    "budgetFixed": "Fixed total",
+    "budgetLimit": "Limit (USD)",
+    "inviteTitle": "Invite a member",
+    "inviteDescription": "They get an email with a link to set up their account. Their usage is billed to the company.",
+    "sendInvite": "Send invitation",
+    "inviteSent": "Invitation sent to {{email}}.",
+    "email": "Email",
+    "editMemberTitle": "Edit {{name}}",
+    "noDepartment": "No department",
+    "enableTitle": "Enable {{name}}?",
+    "disableTitle": "Disable {{name}}?",
+    "enableDescription": "Their keys work again right away.",
+    "disableDescription": "All of their keys stop working right away. You can enable them again later.",
+    "keyCreatedTitle": "Copy the key now",
+    "keyCreatedDescription": "This is the only time the full key is shown. Send it to the member over a channel you trust.",
+    "createKeyDescription": "The key calls Modelflare directly. Usage counts against the member and their department.",
+    "copy": "Copy",
+    "chooseMember": "Choose a member",
+    "keyNameHint": "For example the tool it is for, like \"Cursor laptop\".",
+    "revokeTitle": "Revoke {{name}}?",
+    "revokeDescription": "Requests with this key stop working right away. This cannot be undone.",
+    "revoke": "Revoke",
+    "editDepartmentTitle": "Edit {{name}}",
+    "delete": "Delete",
+    "confirmDelete": "Click again to delete",
+    "departmentName": "Name",
+    "manager": "Manager",
+    "noManager": "No manager",
+    "filterModels": "Filter models",
+    "modelsHint": "Choose none to allow every model.",
+    "alertDescription": "The owner and admins get an email when the balance falls below this amount. 0 turns the alert off.",
+    "alertBelow": "Alert below (USD)",
+    "modelsChosen_one": "{{count}} model",
+    "modelsChosen_other": "{{count}} models"
+  },
+  "me": {
+    "title": "My AI access",
+    "description": "Your keys, your budget and how to set up your tools. Requests are billed to the company.",
+    "department": "Department",
+    "keys": "My keys",
+    "noKeys": "No keys yet. Create one to start using AI tools.",
+    "setupTitle": "Set up your tools",
+    "setupDescription": "Paste this into your terminal or settings, then replace YOUR_KEY with a key from above.",
+    "setupHint": "A new key's full value is shown only once, when you create it.",
+    "tool": "Tool",
+    "tools": {
+      "claude-code": "Claude Code",
+      "codex": "Codex",
+      "openai": "Cursor and other tools",
+      "curl": "curl"
+    },
+    "keysFromAdmins": "Your company’s admins hand out keys. Ask them for a new one.",
+    "noKeysAskAdmin": "No keys yet. Ask an admin to give you one."
+  },
+  "open": {
+    "title": "Open your enterprise",
+    "description": "Your Modelflare account isn't in an enterprise yet. Open one and you become its owner: invite colleagues, give each of them keys and a budget, and see where the spend goes.",
+    "descriptionNamed": "{{name}}, your Modelflare account isn't in an enterprise yet. Open one and you become its owner: invite colleagues, give each of them keys and a budget, and see where the spend goes.",
+    "name": "Company name",
+    "keyPrefix": "Key prefix",
+    "keyPrefixHint": "Your members' keys start with it, such as \"acme-…\". 2 to 16 letters or digits, starting with a letter. It cannot be changed later.",
+    "submit": "Open enterprise"
+  },
+  "settings": {
+    "title": "Settings",
+    "description": "Settings for the whole workspace. Changes apply at once. Department budgets, masking rules and the like are set on their own pages, linked below.",
+    "features": {
+      "title": "Gateway features",
+      "description": "Run on the Modelflare gateway and apply to every key of every member. Each change goes into the audit log.",
+      "redaction": "Secret checking",
+      "redactionOn": "Checks every request sent to a model for keys, ID numbers, phone numbers and other secrets, and masks, warns about or blocks them as your masking rules say.",
+      "redactionOff": "Off: requests go to the model as they are, unchecked, and leaked company keys are no longer blocked.",
+      "redactionRules": "Masking rules",
+      "usageLabels": "Use labels",
+      "usageLabelsHint": "Labels each request with what it is for (coding, writing, analysis…). Only the label is kept, never the content. By default the calling tool and keywords in the latest message decide; in AI adoption you can have a model of your choice judge instead. While off, the use breakdown there stops updating.",
+      "confirmTitle": "Turn off secret checking?",
+      "confirmBody": "Requests from members will no longer be checked: keys, ID numbers and the like go to the model as they are, and leaked company keys are no longer blocked. You can turn it back on at any time.",
+      "confirmOff": "Turn off"
+    },
+    "workspace": {
+      "title": "Workspace",
+      "description": "The Modelflare enterprise this console manages, and the addresses to give colleagues.",
+      "name": "Company",
+      "keyPrefix": "Key prefix",
+      "status": "Connection",
+      "connected": "Connected to Modelflare",
+      "hosted": "Hosted by Modelflare",
+      "demo": "Demo data",
+      "apiBaseUrl": "API base URL",
+      "apiBaseUrlHint": "Colleagues enter this and their own key in Claude Code, Cursor and other tools.",
+      "timezone": "Report time zone",
+      "timezoneHint": "Days and weeks in usage reports start at midnight here: daily spend on the overview, the usage page and weekly active people in AI adoption.",
+      "timezoneUnset": "Not set: days and weeks start at midnight UTC. Choosing a zone recounts past usage in it too."
+    },
+    "access": {
+      "title": "Access and sign-in",
+      "description": "Who can create keys, and how people sign in to this console.",
+      "memberKeys": "Members create their own keys",
+      "memberKeysOn": "Members create keys themselves under My AI, and can revoke their own. Limits an admin sets on a member's key don't bind them then: they can revoke it and create one without. Budgets and department models still apply to every key.",
+      "memberKeysOff": "Off: only the owner and admins create keys, here and on the Modelflare website. Members can still revoke their own.",
+      "keysPage": "Give a member a key",
+      "companyOnly": "Company sign-in only",
+      "companyOnlyHint": "Admins and members sign in only with the company sign-in connected ({{providers}}); colleagues who open the console on the Modelflare website are sent to the company address. The owner can always sign in with Modelflare, so a broken company sign-in never locks everyone out. Keys keep working as before.",
+      "companyOnlyNone": "Connect a company sign-in (Feishu, WeCom, DingTalk, Okta and others) to turn this on.",
+      "integrationsPage": "Connect one",
+      "ownerOnly": "Only the owner can change this."
+    },
+    "notify": {
+      "title": "Notifications",
+      "description": "Who is told what, when, and where.",
+      "balance": "Low balance",
+      "balanceOn": "Emails the owner and admins, and posts to the connected channels below, when the balance drops below {{amount}}; once each time.",
+      "balanceOff": "Not set. Set an amount to email the owner and admins, and post to the connected channels below, when the balance drops below it.",
+      "edit": "Edit",
+      "budget": "Member budgets",
+      "budgetHint": "Members get an email when they have used 80% of their budget and when it runs out; running out is also posted to the connected channels below.",
+      "always": "Always on",
+      "channels": "Channels",
+      "channelsHint": "Once connected, every channel gets a low balance, a department at 80% or all of its budget, a member out of budget, a request blocked for sensitive data, and a directory sync that failed or disabled members. Webhooks are signed, so you can feed them into your own systems."
+    },
+    "elsewhere": {
+      "title": "Other settings",
+      "description": "Kept with what they apply to. Click to change them there.",
+      "departments": {
+        "title": "Department budgets and models",
+        "hint": "Each department’s monthly or total budget, and the models it can use."
+      },
+      "members": {
+        "title": "Members, roles and personal budgets",
+        "hint": "Invite people, make admins, set a budget for one person."
+      },
+      "redaction": {
+        "title": "Masking rules",
+        "hint": "Which sensitive values to mask, warn about or block, and what never to mask."
+      },
+      "integrations": {
+        "title": "Company sign-in, directory sync and notifications",
+        "hint": "Feishu, WeCom, DingTalk, Okta and others."
+      },
+      "plugins": {
+        "title": "Plugins",
+        "hint": "Each plugin: on or off, who sees it, its options."
+      }
+    },
+    "guide": "Setup guide"
+  },
+  "setup": {
+    "skip": "Skip",
+    "back": "Back",
+    "start": "Get started",
+    "done": "Done",
+    "progress": "Step {{step}} of {{total}}",
+    "welcome": {
+      "title": "Welcome to {{company}}’s AI console",
+      "description": "A couple of minutes sets up the basics. First, what it does:"
+    },
+    "features": {
+      "members": {
+        "title": "Members and departments",
+        "hint": "Invite colleagues; give each department a budget and its models."
+      },
+      "keys": {
+        "title": "A key for each person",
+        "hint": "Usage is counted per person; revoke a leaver’s keys in one click."
+      },
+      "usage": {
+        "title": "Usage and billing",
+        "hint": "What was spent each day, by whom, on which models."
+      },
+      "redaction": {
+        "title": "Sensitive data protection",
+        "hint": "Requests are checked for secrets, ID numbers and the like before they reach a model, then masked, flagged or blocked."
+      },
+      "plugins": {
+        "title": "Plugins",
+        "hint": "AI adoption, cost advice and more, which you can share with departments."
+      }
+    },
+    "timezone": {
+      "title": "Report time zone",
+      "description": "Days and weeks in usage reports start at midnight in this zone.",
+      "label": "Time zone",
+      "hint": "Picked from your browser; usually right. You can change it in settings later, and past usage is recounted."
+    },
+    "security": {
+      "title": "Security and access",
+      "description": "These apply to every member at once; you can change them in settings later. Secret checking and use labels stay off until you turn them on.",
+      "redaction": "Checks every request for secrets, ID numbers, phone numbers and the like, and masks, flags or blocks them by your rules. Best left on.",
+      "usageLabels": "Labels each request with what it is for (coding, writing, analysis…). Only the label is kept, never the content. AI adoption uses it for its use breakdown.",
+      "memberKeys": "On, members create their own keys. Off, only the owner and admins create keys and hand them out."
+    },
+    "alerts": {
+      "title": "Low balance email",
+      "description": "Requests fail when the balance runs out. An early email gives you time to top up.",
+      "hint": "Email the owner and admins when the balance drops below this many US dollars. 0 sends none.",
+      "balance": "The balance is {{amount}}."
+    },
+    "plugins": {
+      "title": "Which plugins do you want?",
+      "description": "No plugin is on until you choose. Turn on the ones you need; you can switch them on or off on the plugins page any time.",
+      "access": "A plugin you turn on is seen by the owner and admins only. To share it with members or departments, set it up on the plugins page."
+    },
+    "migrate": {
+      "title": "Coming from another platform?",
+      "description": "Import your usage history from New API, sub2api or another platform, and usage reports pick up where it left off.",
+      "sources": "New API CSV exports and sub2api Excel exports work as they are; other platforms fit our CSV template.",
+      "private": "Files are summed by day in the browser before uploading. Raw logs never leave your computer.",
+      "apart": "Imported usage is for reports only: it never counts toward the balance, budgets or billing. Departments, budgets and keys are not imported.",
+      "link": "Import usage history",
+      "linkHint": "Closes this guide and opens the import page",
+      "later": "You can also do this later from the Usage reports page."
+    },
+    "next": {
+      "title": "The basics are set",
+      "description": "Next, you can:",
+      "button": "Next",
+      "invite": {
+        "title": "Invite colleagues",
+        "hint": "Send invitations, or sync your company directory."
+      },
+      "budgets": {
+        "title": "Add departments and budgets",
+        "hint": "Give each department a monthly budget and its models."
+      },
+      "signIn": {
+        "title": "Connect company sign-in",
+        "hint": "Feishu, WeCom, DingTalk, Okta and others."
+      },
+      "share": "Console address",
+      "shareHint": "Send it to colleagues; once signed in they see their own keys and usage.",
+      "reopen": "You can open this guide again from the top right of Settings."
+    }
+  },
+  "demo": {
+    "localOnly": "This is the demo: your changes last until you reload the page."
+  },
+  "memberGuide": {
+    "open": "Guide",
+    "done": "Get started",
+    "welcome": {
+      "title": "Hi, {{name}}",
+      "description": "{{company}} has set you up with AI; the company pays.",
+      "unlimited": "You have no budget of your own; use it as your work needs.",
+      "monthly": "Your budget is {{amount}} a month, reset each month.",
+      "fixed": "Your budget is {{amount}}; ask an admin when it runs out.",
+      "alerts": "You get an email at 80% of your budget and when it runs out."
+    },
+    "key": {
+      "title": "Get your key",
+      "description": "Tools know you by your key; usage and cost are counted on it.",
+      "create": "Create a key at the top right of My AI. The full key shows only once, so copy it right away. One key per tool keeps their usage apart.",
+      "fromAdmins": "Your company’s admins hand out keys; ask one when you need a key.",
+      "keep": "Keep your key to yourself: don’t share it or commit it to a repository, as usage is counted to you. Revoke keys you no longer use under My AI."
+    },
+    "tools": {
+      "title": "Set up your tools",
+      "description": "Claude Code, Codex, Cursor and others all work.",
+      "body": "Set your tool’s base URL to the one below and enter your key.",
+      "more": "My AI has ready-to-copy setup for each tool further down."
+    },
+    "privacy": {
+      "title": "What the company sees",
+      "description": "Worth knowing before you start.",
+      "metadata": "Admins see when you made each request, which model, how much it used and what it cost. The console never shows request content.",
+      "redaction": "Requests are checked for secrets, ID numbers, phone numbers and the like before they reach a model, then masked, flagged or blocked by company rules.",
+      "labels": "Each request gets a use label (such as coding or writing); only the label is kept, never the content.",
+      "labelsModel": "The latest message of each request, after masking, goes to {{model}}, the model the company chose, to judge what it is for (except requests from coding tools). Only the label is kept, never the content."
+    }
+  },
+  "keyLimits": {
+    "edit": "Edit key",
+    "editTitle": "Edit key “{{name}}”",
+    "editDescription": "Rename it, turn it on or off, and change its spending limit, expiry date, models and IP allowlist. Changes apply at once.",
+    "enabled": "On",
+    "expiredHint": "This key has expired. Move the date later or clear it, then save, to use it again.",
+    "exhaustedHint": "This key has used up its spending limit. Raise the limit or clear it, then save, to use it again.",
+    "limit": "Spending limit (USD)",
+    "limitHint": "The most this key may spend in all; it stops when it reaches it. Leave empty for no limit.",
+    "limitHintSpent": "The most this key may spend in all, including the {{spent}} spent so far; it stops when it reaches it. Leave empty for no limit.",
+    "noLimit": "No limit",
+    "badLimit": "The limit must be more than 0; leave it empty for no limit.",
+    "expires": "Expires",
+    "expiresHint": "Stops working at the end of this day. Leave empty to never expire.",
+    "models": "Models",
+    "modelsHint": "Choose none to allow every model the member may use.",
+    "ips": "IP allowlist",
+    "ipsHint": "One IP address or range per line (such as 198.51.100.0/24); only requests from these addresses can use the key. Leave empty to allow any address.",
+    "badIp": "“{{value}}” is not an IP address or range.",
+    "expiresOn": "Expires {{date}}",
+    "modelsNote": "{{count}} models only",
+    "ipsNote": "{{count}} IPs only",
+    "memberCanReplace": "Members may create their own keys (see Settings), so this member can revoke this key and create one without these limits. Their budget and their department's models still apply to every key."
+  },
+  "routes": {
+    "title": "Group",
+    "smart": "Smart routing",
+    "fixed": "Choose a group",
+    "strategy": "Routing strategy",
+    "smartHint": "For each model, picks a group the company can use, by this strategy.",
+    "strategies": {
+      "balanced": "Balanced",
+      "stable": "Stability first",
+      "low_cost": "Low price first"
+    },
+    "strategyHints": {
+      "balanced": "Weighs price against reliability. The default.",
+      "stable": "Prefers the most reliable groups, even at a higher price.",
+      "low_cost": "Prefers the lowest-priced groups and switches to others when one fails."
+    },
+    "group": "Group",
+    "groupHint": "The price is the model's list price times the group's ratio.",
+    "chooseGroup": "Choose a group",
+    "ratio": "{{ratio}}× list price",
+    "perModel": "priced per model",
+    "locked": "not available yet",
+    "lockedTopup": "opens after a top-up of {{amount}} or more",
+    "fallbacks": "Fallback groups",
+    "fallbacksHint": "When the group above fails, these are tried in order, before the request is billed.",
+    "fallbackRequired": "Needs a fallback",
+    "needsFallback": "This group needs at least one fallback group.",
+    "addFallback": "Add a fallback group",
+    "moveUp": "Move up",
+    "moveDown": "Move down",
+    "removeFallback": "Remove",
+    "smartShort": "Smart · {{strategy}}",
+    "plusFallbacks_one": "+{{count}} fallback",
+    "plusFallbacks_other": "+{{count}} fallbacks",
+    "column": "Group",
+    "enterpriseSmartModels": "An enterprise-wide key with smart routing can call every model. To limit its models, choose a group instead."
+  },
+  "keySecrets": {
+    "reveal": "Show full key",
+    "rotate": "Regenerate key",
+    "revealTitle": "Full key of “{{name}}”",
+    "revealDescription": "Every time a key is shown in full, it is recorded in the audit log. Don't paste it into chats or documents.",
+    "loading": "Loading…",
+    "rotateTitle": "Regenerate “{{name}}”?",
+    "rotateDescription": "The current key stops working right away and a new one takes its place. Its name, group, limits and spend stay. Update every tool that uses it.",
+    "rotatedTitle": "Copy the new key now",
+    "batchRevokeTitle_one": "Revoke {{count}} key?",
+    "batchRevokeTitle_other": "Revoke {{count}} keys?",
+    "batchRevoked_one": "Revoked {{count}} key.",
+    "batchRevoked_other": "Revoked {{count}} keys.",
+    "batchFailed_one": "{{count}} could not be revoked: Castaly's keys and keys already gone are skipped.",
+    "batchFailed_other": "{{count}} could not be revoked: Castaly's keys and keys already gone are skipped."
+  },
+  "offboard": {
+    "action": "Offboard",
+    "title": "Offboard {{name}}?",
+    "description": "For someone who has left the company.",
+    "stepDisable": "They are disabled and can no longer sign in or call models.",
+    "stepKeys_one": "Their {{count}} key is revoked; enabling them again later won't bring it back.",
+    "stepKeys_other": "All {{count}} of their keys are revoked; enabling them again later won't bring them back.",
+    "stepKeep": "Their usage history and creations stay with the company.",
+    "confirm": "Offboard",
+    "doneTitle": "{{name}} is offboarded",
+    "done_one": "Disabled, and {{count}} key revoked.",
+    "done_other": "Disabled, and {{count}} keys revoked."
+  },
+  "invitations": {
+    "title": "Pending invitations",
+    "description": "Sent but not accepted yet. Sending one again makes a new link with a new expiry date; revoking it stops the link.",
+    "invitedBy": "Invited by",
+    "sent": "Sent",
+    "expires": "Expires",
+    "expired": "Expired",
+    "resend": "Send again",
+    "resent": "Sent again",
+    "revoke": "Revoke invitation",
+    "revokeTitle": "Revoke the invitation to {{email}}?",
+    "revokeDescription": "The link in the email stops working. You can invite them again later."
+  },
+  "creations": {
+    "title": "Creations",
+    "description": "Images and videos members made with the company's balance. They belong to the company and stay after someone leaves.",
+    "member": "Member",
+    "allMembers": "All members",
+    "empty": "No creations yet.",
+    "video": "Video",
+    "saving": "Saving…",
+    "outputs_one": "{{count}} result",
+    "outputs_other": "{{count}} results",
+    "open": "Open full size",
+    "noPrompt": "No prompt",
+    "formerMember": "Former member",
+    "download": "Download",
+    "delete": "Delete",
+    "more": "Load more",
+    "deleteTitle": "Delete this creation?",
+    "deleteDescription": "It is removed for everyone, including the member who made it. This cannot be undone.",
+    "ofMember": "Creations"
+  },
+  "channels": {
+    "title": "Self-built channels",
+    "description": "Optional: connect your company's own New API or sub2api to make, limit and revoke members' keys on it from here. Modelflare stays the default: a key is made on Modelflare unless someone picks a channel, and top-ups stay on Modelflare.",
+    "empty": "No channel connected. Everything runs on Modelflare.",
+    "demo": "The demo has no self-built channels. Connect Modelflare to add yours.",
+    "add": "Connect a channel",
+    "addTitle": "Connect a self-built channel",
+    "addDescription": "The console uses this account to make and manage keys on that deployment. Their requests never pass Modelflare, so member and department budgets, sensitive-data checks, usage labels and cache compensation do not apply to them; each key gets its own limits.",
+    "kind": "Channel type",
+    "name": "Name",
+    "nameHint": "Shown when picking where a key is made.",
+    "baseUrl": "Address",
+    "baseUrlHint": "The deployment's address, such as https://api.example.com.",
+    "token": "Access token",
+    "tokenHint": "Make an access token in New API (it starts with nap_) with the scopes profile:read, api_key:read, api_key:write, api_key:reveal and usage:read. Older system access tokens are not supported.",
+    "sub2apiHint": "sub2api is connected by approving the console on its site. Its operator must have turned on management access (MCP_PUBLIC_URL), this console must be open over https, and on the approval page leave “read-only” unchecked. An approval lasts 30 days; approve again before it runs out.",
+    "connect": "Connect",
+    "authorize": "Approve on sub2api",
+    "authorizeOpened": "The approval page opened in a new tab. Approve there, then come back: the channel appears here.",
+    "connected": "Channel connected. Its keys and usage are being read.",
+    "callbackError": "The approval did not finish ({{code}}). Try again.",
+    "account": "Account",
+    "balance": "Balance",
+    "keys_one": "{{count}} key made here",
+    "keys_other": "{{count}} keys made here",
+    "synced": "Synced {{time}}",
+    "notSynced": "Not synced yet",
+    "authorizedUntil": "Approved until {{date}}",
+    "reauthorizeNeeded": "Approval expired",
+    "failing": "Last check failed",
+    "lastError": "Last error: {{message}}",
+    "sync": "Sync now",
+    "reauthorize": "Approve again",
+    "edit": "Edit",
+    "editTitle": "Edit {{name}}",
+    "replaceToken": "New access token",
+    "replaceTokenHint": "Leave empty to keep the current one.",
+    "remove": "Disconnect",
+    "removeTitle": "Disconnect {{name}}?",
+    "removeBody": "The console stops managing this channel and forgets the usage it read. The {{count}} keys made here stay on {{name}} and keep working; manage them there from now on.",
+    "picker": "Channel",
+    "modelflareDefault": "Modelflare (default)",
+    "all": "All channels",
+    "group": "Group on the channel",
+    "groupHint": "The channel's group this key uses.",
+    "defaultGroup": "Account default",
+    "keyNote": "This key is on {{name}}: its requests go there, not through Modelflare. Budgets, sensitive-data checks, usage labels and cache compensation apply only to Modelflare keys.",
+    "keyAddress": "Via {{name}} · {{url}}",
+    "modelsByGroup": "sub2api limits a key by its group, not by model: pick the group above.",
+    "logsNote": "Self-built channel: the last 7 days of successful requests, read from the channel."
+  }
+}

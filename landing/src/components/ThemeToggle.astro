@@ -1,0 +1,41 @@
+---
+/**
+ * Light or dark. The site follows the system until someone picks; the choice
+ * is kept in the same place the console reads (teamflare.theme), so both
+ * stay in step on teamflare.dev.
+ */
+import type { Dict } from '../i18n'
+import Icon from './Icon.astro'
+
+interface Props {
+  t: Dict
+}
+
+const { t } = Astro.props
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label={t.nav.theme}
+  title={t.nav.theme}
+  class="inline-flex size-8 items-center justify-center rounded-lg border border-line bg-surface text-ink-soft hover:bg-line-soft hover:text-ink"
+>
+  <Icon name="moon" class="size-4 dark:hidden" />
+  <Icon name="sun" class="hidden size-4 dark:block" />
+</button>
+
+<script>
+  for (const button of document.querySelectorAll('[data-theme-toggle]')) {
+    button.addEventListener('click', () => {
+      const dark = !document.documentElement.classList.contains('dark')
+      document.documentElement.classList.toggle('dark', dark)
+      document.querySelector('meta[name="theme-color"]')?.setAttribute('content', dark ? '#17181c' : '#ffffff')
+      try {
+        localStorage.setItem('teamflare.theme', dark ? 'dark' : 'light')
+      } catch {
+        // Private browsing: the choice lasts for this page only.
+      }
+    })
+  }
+</script>

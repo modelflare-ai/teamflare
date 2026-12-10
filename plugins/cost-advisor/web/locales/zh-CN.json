@@ -1,0 +1,60 @@
+{
+  "nav": "成本优化",
+  "name": "成本优化顾问",
+  "summary": "从你们自己近 30 天的请求里找出白花的钱：离开太久又回到长对话导致的缓存重建、旗舰模型处理的小请求、闲置的 Key，并按实际用量算出能省多少。",
+  "title": "成本优化顾问",
+  "description": "每一项都按近 30 天的实际请求和当前模型价格算出，不用估计的比例。",
+  "potential": "近 {{days}} 天可节省",
+  "ofSpend": "占同期花费 {{spend}} 的 {{percent}}",
+  "perPeriod": "每 {{days}} 天",
+  "noSaving": "安全项，不直接省钱",
+  "more": "等 {{count}} 人",
+  "method": "缓存重建：离开超过缓存有效期（5 分钟，1 小时缓存为 1 小时）后回到同一模型，一次写入 {{minWrite}} 以上 token 的请求，节省按“这些 token 若从缓存读取”的差价计算（写入按输入价的 1.25 倍）。小请求：输入不超过 {{maxInput}}、输出不超过 {{maxOutput}} token 的请求，节省是同样的 token 换成同厂商均衡模型的实际差价。",
+  "severity": {
+    "high": "影响大",
+    "medium": "值得处理",
+    "low": "影响小"
+  },
+  "actions": {
+    "departments": "去部门设置可用模型",
+    "keys": "去 API Key 页面",
+    "budget": "去部门调整预算"
+  },
+  "kinds": {
+    "cache_rebuilds": {
+      "title_other": "{{count}} 次回到已过期的长对话，整段上下文重新写入缓存",
+      "body": "{{members}} 位成员离开超过缓存有效期后接着聊，每次都把 {{minWrite}} 以上 token 的对话重新写进缓存，按高于输入价的写入价计费，这些请求本期共花 {{spend}}。实测这样续聊一条消息的成本约是新开对话的 10 倍。建议：离开前先 /compact；已经过期就 /clear，再用三行写清目标、已完成和下一步。"
+    },
+    "small_on_flagship": {
+      "title": "{{model}} 处理的 {{requests}} 个小请求，换成 {{alternative}} 更划算",
+      "body": "这些请求输入不超过 {{maxInput}}、输出不超过 {{maxOutput}} token，本期在 {{model}} 上花了 {{spend}}。同样的 token 用 {{alternative}} 处理，差价就是右侧的金额。这类简单问答换均衡模型通常看不出差别；不需要旗舰模型的部门可以直接限制可用模型。"
+    },
+    "idle_keys": {
+      "title_other": "{{count}} 个 Key 已经 {{days}} 天没用",
+      "body": "没人用却还有效的 Key 是潜在的泄漏点。建议直接作废，员工需要时几秒钟就能重新创建。"
+    },
+    "budget_pressure": {
+      "title": "{{department}} 已用掉 {{percent}}% 的预算",
+      "body": "已花 {{used}}，预算 {{limit}}。建议在员工被中途拦下之前提高预算，或者把这个部门限制在更便宜的模型上。"
+    }
+  },
+  "none": "近 30 天没有发现能省下来的花费。",
+  "options": {
+    "cache_rebuilds": {
+      "label": "检查缓存重建"
+    },
+    "small_on_flagship": {
+      "label": "检查旗舰模型处理的小请求"
+    },
+    "idle_keys": {
+      "label": "检查闲置的 Key"
+    },
+    "budget_pressure": {
+      "label": "检查快用完的部门预算"
+    },
+    "names": {
+      "label": "在建议里列出成员姓名",
+      "hint": "关掉后建议里只有人数和金额。开放给全体成员时建议关掉。"
+    }
+  }
+}

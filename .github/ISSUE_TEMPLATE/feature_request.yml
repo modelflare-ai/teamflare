@@ -1,0 +1,23 @@
+name: Feature request / 功能建议
+description: Something Teamflare should do for your company. / 希望 Teamflare 为你们公司做到的事。
+labels: [enhancement]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: The problem / 要解决的问题
+      description: What your admins or employees are trying to do, and what gets in the way today. / 你们的管理员或员工想做什么，现在卡在哪里。
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What you would like / 希望怎么做
+  - type: dropdown
+    id: plugin
+    attributes:
+      label: Could it be a plugin? / 能做成插件吗？
+      options:
+        - Not sure / 不确定
+        - Yes, I may write it / 能，我可能会自己写
+        - It needs a change to the core / 需要改核心

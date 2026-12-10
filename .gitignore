@@ -1,0 +1,8 @@
+# Built web app, copied in at build time.
+/internal/webassets/dist/*
+!/internal/webassets/dist/.gitkeep
+/bin/
+node_modules/
+/web/dist/
+/landing/dist/
+/landing/.astro/

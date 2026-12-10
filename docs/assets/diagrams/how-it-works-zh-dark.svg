@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="560" viewBox="0 0 1080 560" font-family="-apple-system, 'PingFang SC', 'Microsoft YaHei', 'Noto Sans CJK SC', 'Segoe UI', sans-serif">
+<defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="#6e7681"/></marker></defs>
+<rect x="30" y="30" width="280" height="124" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="50" y="62" font-size="17" font-weight="600" fill="#e6edf3">公司通讯录与账号</text>
+<text x="50" y="86" font-size="13.5" fill="#9198a1">飞书 · Lark · 企业微信 · 钉钉</text>
+<text x="50" y="106" font-size="13.5" fill="#9198a1">Okta · Entra ID · Google Workspace</text>
+<text x="50" y="126" font-size="13.5" fill="#9198a1">SAML · OIDC · SCIM · LDAP</text>
+<rect x="410" y="30" width="260" height="84" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="430" y="62" font-size="17" font-weight="600" fill="#e6edf3">企业主和管理员</text>
+<text x="430" y="86" font-size="13.5" fill="#9198a1">管人员、预算和策略</text>
+<rect x="410" y="190" width="260" height="100" rx="14" fill="#2a1a14" stroke="#ff7a50" stroke-width="2"/>
+<text x="430" y="222" font-size="17" font-weight="600" fill="#e6edf3">Teamflare 控制台</text>
+<text x="430" y="246" font-size="13.5" fill="#9198a1">teamflare.dev 托管版</text>
+<text x="430" y="266" font-size="13.5" fill="#9198a1">或部署在自己的服务器</text>
+<rect x="770" y="190" width="280" height="100" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5" stroke-dasharray="6 5"/>
+<text x="790" y="222" font-size="17" font-weight="600" fill="#e6edf3">自建的 New API / sub2api</text>
+<text x="790" y="246" font-size="13.5" fill="#9198a1">可选的自建渠道</text>
+<rect x="30" y="390" width="280" height="104" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="50" y="422" font-size="17" font-weight="600" fill="#e6edf3">员工</text>
+<text x="50" y="446" font-size="13.5" fill="#9198a1">Claude Code · Codex · Cursor</text>
+<text x="50" y="466" font-size="13.5" fill="#9198a1">Cherry Studio · 任何应用</text>
+<rect x="410" y="390" width="260" height="104" rx="14" fill="#2a1a14" stroke="#ff7a50" stroke-width="2"/>
+<text x="430" y="422" font-size="17" font-weight="600" fill="#e6edf3">Modelflare</text>
+<text x="430" y="446" font-size="13.5" fill="#9198a1">Key · 预算 · 计费</text>
+<text x="430" y="466" font-size="13.5" fill="#9198a1">敏感信息脱敏</text>
+<rect x="770" y="390" width="280" height="104" rx="14" fill="#161b22" stroke="#30363d" stroke-width="1.5"/>
+<text x="790" y="422" font-size="17" font-weight="600" fill="#e6edf3">模型厂商</text>
+<text x="790" y="446" font-size="13.5" fill="#9198a1">Claude · GPT · Gemini</text>
+<text x="790" y="466" font-size="13.5" fill="#9198a1">DeepSeek · Kimi · …</text>
+<line x1="310" y1="140" x2="408" y2="212" stroke="#6e7681" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="308" y="196" font-size="13" text-anchor="end" fill="#9198a1">登录 · 同步</text>
+<line x1="540" y1="114" x2="540" y2="188" stroke="#6e7681" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="552" y="156" font-size="13" text-anchor="start" fill="#9198a1">管理</text>
+<line x1="670" y1="240" x2="768" y2="240" stroke="#6e7681" stroke-width="2" stroke-dasharray="6 5" marker-end="url(#arrow)"/>
+<text x="720.0" y="230" font-size="13" text-anchor="middle" fill="#9198a1">Key · 用量</text>
+<line x1="540" y1="290" x2="540" y2="388" stroke="#6e7681" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="552" y="344" font-size="13" text-anchor="start" fill="#9198a1">Admin API</text>
+<line x1="310" y1="442" x2="408" y2="442" stroke="#6e7681" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="360.0" y="432" font-size="13" text-anchor="middle" fill="#9198a1">自己的 Key</text>
+<line x1="670" y1="442" x2="768" y2="442" stroke="#6e7681" stroke-width="2" marker-end="url(#arrow)"/>
+<text x="540" y="534" font-size="14" text-anchor="middle" fill="#9198a1">员工的请求直接发往 Modelflare，Teamflare 看不到任何一条请求内容。</text>
+</svg>

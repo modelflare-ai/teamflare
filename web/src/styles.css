@@ -1,0 +1,190 @@
+@import 'tailwindcss';
+
+/* Plugin sources live outside web/src. */
+@source '../../plugins';
+
+/* Dark mode follows a class on <html>, set by src/lib/theme.ts. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    'Noto Sans SC', sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --color-ink: #16181d;
+  --color-ink-soft: #3b3f48;
+  --color-muted: #6b7180;
+  --color-faint: #9aa0ad;
+  --color-line: #e7e8ec;
+  --color-line-soft: #f0f1f4;
+  --color-canvas: #f7f7f9;
+  --color-surface: #ffffff;
+
+  /*
+   * The navigation planes: the sidebar and its edge, and the thin bars across
+   * the top of the page. On their own they are the surface; in the frame on
+   * modelflare.dev they take Modelflare's console chrome (below).
+   */
+  --color-nav: var(--color-surface);
+  --color-nav-line: var(--color-line);
+  --color-bar: var(--color-surface);
+
+  --color-flare: #ff5a2b;
+  --color-flare-soft: #fff1ec;
+  --color-flare-ink: #c2370f;
+  /* Text on a flare fill. */
+  --color-flare-fg: #ffffff;
+
+  --color-ok: #138a52;
+  --color-ok-soft: #e8f6ee;
+  --color-warn: #b25e00;
+  --color-warn-soft: #fff4e2;
+  --color-bad: #c9302c;
+  --color-bad-soft: #fdecec;
+  --color-info: #2f5bd3;
+  --color-info-soft: #ecf1fd;
+
+  --radius-card: 14px;
+  --shadow-card: 0 1px 2px rgb(22 24 29 / 0.04), 0 1px 1px rgb(22 24 29 / 0.02);
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    color: var(--color-ink);
+    background: var(--color-canvas);
+  }
+  body {
+    font-family: var(--font-sans);
+    font-feature-settings: 'tnum' 1;
+  }
+  ::selection {
+    background: var(--color-flare-soft);
+  }
+}
+
+/*
+ * Phones and tablets zoom the page in on a field whose text is under 16px
+ * when it gets focus, and stay zoomed. Fields take 16px on a touch screen;
+ * unlayered, so it outranks the text-size utilities on the fields.
+ */
+@media (pointer: coarse) {
+  input:where(:not([type='checkbox'], [type='radio'], [type='range'], [type='color'], [type='file'], [readonly])),
+  select,
+  textarea {
+    font-size: 16px;
+  }
+}
+
+/*
+ * Chart colors. Series are the validated categorical palette, stepped for
+ * each surface; the calendar runs gray for no spend, then one orange from
+ * faint to strong (darker on light, brighter on dark).
+ */
+:root {
+  --series-1: #257de0;
+  --series-2: #f47230;
+  --series-3: #00b894;
+  --series-4: #f2a600;
+  --series-5: #ee7fac;
+  --series-6: #008a17;
+  --series-7: #6a4ce2;
+  --cal-0: #eef0f3;
+  --cal-1: #ffd8c7;
+  --cal-2: #ffaa84;
+  --cal-3: #ff7440;
+  --cal-4: #d9481a;
+}
+
+/* Dark mode swaps the same tokens, so components never pick colors per mode. */
+.dark {
+  color-scheme: dark;
+  --color-ink: #eceef2;
+  --color-ink-soft: #c4c8d0;
+  --color-muted: #959baa;
+  --color-faint: #6b7180;
+  --color-line: #2b2d34;
+  --color-line-soft: #212329;
+  --color-canvas: #0f1013;
+  --color-surface: #17181c;
+
+  --color-flare: #ff6433;
+  --color-flare-soft: #3a1c12;
+  --color-flare-ink: #ff9d7e;
+
+  --color-ok: #3fcf8e;
+  --color-ok-soft: #102a1e;
+  --color-warn: #f0a83c;
+  --color-warn-soft: #2e2210;
+  --color-bad: #f2706b;
+  --color-bad-soft: #351a1a;
+  --color-info: #74a1ff;
+  --color-info-soft: #18233b;
+
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.4);
+
+  --series-1: #338ced;
+  --series-2: #e76624;
+  --series-3: #00a888;
+  --series-4: #d28e05;
+  --series-5: #e24d8b;
+  --series-6: #0aac23;
+  --series-7: #9887ef;
+  --cal-0: #26282e;
+  --cal-1: #5c2b1b;
+  --cal-2: #7c3219;
+  --cal-3: #bf461d;
+  --cal-4: #ff7a45;
+}
+
+/*
+ * In the frame on modelflare.dev/org (src/lib/host.ts), the console takes
+ * Modelflare's console colors so it reads as one page with Modelflare's
+ * header: its canvas, ink and hairlines, and its accent, purple on light
+ * and lime on dark, as on Modelflare's own console. The navigation planes
+ * follow Modelflare's: the sidebar takes its sidebar color and edge, and the
+ * bars across the top take the canvas, like Modelflare's header above them.
+ * Status and chart colors stay Teamflare's.
+ */
+.mf-host:not(.dark) {
+  --color-ink: #04080a;
+  --color-ink-soft: #505255;
+  --color-muted: #6f7174;
+  --color-faint: #8a8c8f;
+  --color-line: #e0e1e2;
+  --color-line-soft: #eeeff0;
+  --color-canvas: #fcfcfe;
+  --color-surface: #ffffff;
+
+  --color-nav: #f9f9fb;
+  --color-nav-line: rgb(4 8 10 / 11.5%);
+  --color-bar: #fcfcfe;
+
+  --color-flare: #581bff;
+  --color-flare-soft: color-mix(in srgb, #581bff 7%, #fff);
+  --color-flare-ink: #581bff;
+  --color-flare-fg: #ffffff;
+}
+
+.mf-host.dark {
+  --color-ink: #fcfcfe;
+  --color-ink-soft: #c4c6c8;
+  --color-muted: #9fa1a3;
+  --color-faint: #6f7173;
+  --color-line: #222628;
+  --color-line-soft: #1b1f21;
+  --color-canvas: #04080a;
+  --color-surface: #090d0f;
+
+  --color-nav: #05090b;
+  --color-nav-line: rgb(252 252 254 / 12%);
+  --color-bar: #04080a;
+
+  --color-flare: #d3fd51;
+  --color-flare-soft: #151c10;
+  --color-flare-ink: #d3fd51;
+  --color-flare-fg: #04080a;
+
+  --cal-0: #15191b;
+}

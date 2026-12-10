@@ -1,0 +1,98 @@
+@import 'tailwindcss';
+
+/* Dark mode follows a class on <html>; see ThemeToggle.astro. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+@theme {
+  --font-sans:
+    ui-sans-serif, system-ui, -apple-system, 'Segoe UI', Roboto, 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei',
+    sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'JetBrains Mono', Menlo, Consolas, monospace;
+
+  --color-ink: #16181d;
+  --color-ink-soft: #3b3f48;
+  --color-muted: #6b7180;
+  --color-faint: #9aa0ad;
+  --color-line: #e7e8ec;
+  --color-line-soft: #f0f1f4;
+  --color-canvas: #f7f7f9;
+  --color-surface: #ffffff;
+  --color-flare: #ff5a2b;
+  --color-flare-soft: #fff1ec;
+  --color-flare-ink: #c2370f;
+  --color-ok: #138a52;
+  --color-ok-soft: #e8f6ee;
+  --color-bad: #c9302c;
+  --color-bad-soft: #fdecec;
+  --color-info: #2f5bd3;
+  --color-info-soft: #ecf1fd;
+  /* Panels that stay dark in both modes: the masking band, code, the CTA. */
+  --color-night: #16181d;
+}
+
+/* The console drawing's calendar wall, as in the console. */
+:root {
+  --cal-0: #eef0f3;
+  --cal-1: #ffd8c7;
+  --cal-2: #ffaa84;
+  --cal-3: #ff7440;
+  --cal-4: #d9481a;
+}
+
+/* Dark mode swaps the same tokens as the console does. */
+.dark {
+  color-scheme: dark;
+  --color-ink: #eceef2;
+  --color-ink-soft: #c4c8d0;
+  --color-muted: #959baa;
+  --color-faint: #6b7180;
+  --color-line: #2b2d34;
+  --color-line-soft: #212329;
+  --color-canvas: #0f1013;
+  --color-surface: #17181c;
+  --color-flare: #ff6433;
+  --color-flare-soft: #3a1c12;
+  --color-flare-ink: #ff9d7e;
+  --color-ok: #3fcf8e;
+  --color-ok-soft: #102a1e;
+  --color-bad: #f2706b;
+  --color-bad-soft: #351a1a;
+  --color-info: #74a1ff;
+  --color-info-soft: #18233b;
+  --color-night: #1d1f25;
+  --cal-0: #26282e;
+  --cal-1: #5c2b1b;
+  --cal-2: #7c3219;
+  --cal-3: #bf461d;
+  --cal-4: #ff7a45;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    -webkit-font-smoothing: antialiased;
+  }
+  body {
+    @apply bg-surface font-sans text-ink;
+  }
+  :focus-visible {
+    outline: 2px solid var(--color-flare);
+    outline-offset: 2px;
+  }
+}
+
+.hero-glow {
+  background:
+    radial-gradient(60rem 28rem at 50% -6rem, rgb(255 90 43 / 0.14), transparent 70%),
+    radial-gradient(40rem 20rem at 85% 10rem, rgb(37 125 224 / 0.08), transparent 70%);
+}
+
+.dot-grid {
+  background-image: radial-gradient(rgb(22 24 29 / 0.07) 1px, transparent 1px);
+  background-size: 22px 22px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.dark .dot-grid {
+  background-image: radial-gradient(rgb(255 255 255 / 0.06) 1px, transparent 1px);
+}
