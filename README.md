@@ -40,9 +40,6 @@ Teamflare is where admins take that back: **a key for every person, a budget for
 
 [Features](#-what-you-get) · [How it works](#-how-it-works) · [Get started](#-get-started) · [Self-host](#-run-it-yourself) · [Plugins](#-plugins) · [Compare](#-how-it-compares) · [Roadmap](#-roadmap)
 
-> [!NOTE]
-> **Private preview.** The [live demo](https://teamflare.dev/guest/) and the source are open to everyone. The hosted console and connecting your own company are open to preview customers for now; watch or star this repository to hear when they open to all.
-
 > ⭐ If Teamflare is useful to your team, a star helps other admins find it.
 
 ## ✨ What you get
@@ -96,7 +93,7 @@ Directory sync and alerts are pulled by the console on a schedule (hourly sync, 
 
 ## ⚡ Get started
 
-**Hosted, no server.** Nothing to install or upgrade. (In private preview; see the note above.)
+**Hosted, no server.** Nothing to install or upgrade.
 
 1. [Create an enterprise on Modelflare](https://modelflare.dev/enterprise-partnership). You are its owner.
 2. Open [teamflare.dev/console](https://teamflare.dev/console/) and sign in with your Modelflare account. The **Enterprise console** on modelflare.dev is the same console.

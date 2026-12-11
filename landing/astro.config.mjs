@@ -10,6 +10,7 @@ export default defineConfig({
     sitemap({
       i18n: { defaultLocale: 'en', locales: { en: 'en', zh: 'zh-CN' } },
       filter: (page) => !page.endsWith('/404/'),
+      lastmod: new Date(),
     }),
   ],
   vite: { plugins: [tailwindcss()] },

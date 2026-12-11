@@ -3,17 +3,21 @@ export const en = {
   htmlLang: 'en',
   ogLocale: 'en_US',
   path: '/',
-  // Modelflare pages in this language; applying for an account has one URL.
+  // The share image and its description for this language.
+  ogImage: '/og.png',
+  ogImageAlt:
+    'Teamflare: give your whole company AI and keep it under control. Per-person keys, department budgets, SSO and secret masking.',
+  // Modelflare pages in this language; creating an enterprise has one URL.
   modelflare: {
     home: 'https://modelflare.dev/',
     enterprise: 'https://modelflare.dev/enterprise',
   },
   // The setup section of the README, after the repository URL.
-  setupGuide: '#run-it',
+  setupGuide: '#-run-it-yourself',
   meta: {
     title: 'Teamflare — Open-source AI admin console for companies',
     description:
-      'Give every employee Claude, GPT and Gemini with their own key, department budgets, sign-in with your company account and automatic secret masking. Open source. Try the live demo, no sign-up.',
+      'Open-source AI admin console: per-employee keys, department budgets, SSO and directory sync, and secret masking for Claude, GPT and Gemini. Live demo, no sign-up.',
   },
   nav: {
     features: 'Features',
@@ -27,13 +31,13 @@ export const en = {
     language: 'Change language',
   },
   hero: {
-    eyebrow: 'Open source · Early preview',
+    eyebrow: 'The open-source AI admin console',
     title: 'Give your whole company AI.',
     titleAccent: 'Keep it under control.',
     subtitle:
       'Teamflare is the admin console for AI at work: a key for every employee, a budget for every department, sign-in with your company account — and API keys and passwords masked before they ever reach a model.',
     primary: 'Try the live demo',
-    apply: 'Get an enterprise account',
+    apply: 'Create an enterprise',
     secondary: 'View on GitHub',
     note: 'No sign-up. The demo uses a fictional company, and nothing you change is saved.',
   },
@@ -118,8 +122,8 @@ export const en = {
       'If masking can’t run, the request is refused — never sent as is.',
     ],
   },
-  // Two ways in. A step's link.to names where it goes: apply (Modelflare's
-  // enterprise application), console (the hosted console) or guide (setup docs).
+  // Two ways in. A step's link.to names where it goes: apply (creating an
+  // enterprise on Modelflare), console (the hosted console) or guide (setup docs).
   steps: {
     eyebrow: 'Getting started',
     title: 'Two ways to start, both ready before lunch',
@@ -132,10 +136,10 @@ export const en = {
         body: 'No server to run and nothing to upgrade — we take care of it.',
         steps: [
           {
-            title: 'Apply for an enterprise account',
-            body: 'Apply for a Modelflare enterprise account. Once it is open, you are its owner.',
+            title: 'Create your enterprise',
+            body: 'Fill in a short form on Modelflare and it opens at once, with no review. You are its owner.',
             code: null,
-            link: { label: 'Apply now', to: 'apply' },
+            link: { label: 'Create now', to: 'apply' },
           },
           {
             title: 'Open the console',
@@ -164,9 +168,9 @@ export const en = {
           },
           {
             title: 'Connect to Modelflare',
-            body: 'The owner signs in to Modelflare and approves. It takes about a minute and needs no sales call. No enterprise account yet? Apply for one first.',
+            body: 'The owner signs in to Modelflare and approves. It takes about a minute and needs no sales call. No enterprise yet? Create one first; it takes a minute.',
             code: null,
-            link: { label: 'Apply for an enterprise account', to: 'apply' },
+            link: { label: 'Create an enterprise', to: 'apply' },
           },
           {
             title: 'Hand out keys',
@@ -252,7 +256,19 @@ export const en = {
       },
       {
         q: 'Can I use it today?',
-        a: 'The full demo is live now. Connecting your own company opens soon — star the repository on GitHub to hear when it does.',
+        a: 'Yes. Create an enterprise on Modelflare and open the console at teamflare.dev/console, or deploy it on your own server and connect it in about a minute. The demo shows every page with a sample company first.',
+      },
+      {
+        q: 'How is Teamflare different from LiteLLM or New API?',
+        a: 'Those are gateways: you run the proxy, every request passes through your server, and you open and manage an account with each model provider yourself. Teamflare is not a gateway. It manages people, budgets and policies, and employees’ requests go straight to Modelflare, which already serves Claude, GPT, Gemini and more on one balance. Already running New API or sub2api? Connect it in Settings and manage its keys from the same console.',
+      },
+      {
+        q: 'Does it work with Claude Code, Codex and Cursor?',
+        a: 'Yes. Each person gets their own key for Claude Code, Codex, Cursor, Cherry Studio or any app that takes an OpenAI- or Anthropic-compatible API, and their usage shows up under their name and department.',
+      },
+      {
+        q: 'Which company accounts can people sign in with?',
+        a: 'Okta, Microsoft Entra ID, Google Workspace, Feishu, Lark, WeCom, DingTalk, and any SAML 2.0 or OIDC provider. Okta, Entra ID and other SCIM 2.0 directories push changes; Google Workspace, Feishu, Lark, WeCom, DingTalk and LDAP / AD are read every hour, so new hires get access and leavers lose it.',
       },
       {
         q: 'Can we customize it?',

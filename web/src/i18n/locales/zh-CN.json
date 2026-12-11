@@ -46,13 +46,11 @@
     "invite_email_pending": "这个邮箱已经有一份待接受的邀请。",
     "invalid_request": "请求无效。",
     "invalid_redaction_policy": "规则无效，请检查正则后重试。",
-    "teamflare_preview": "Teamflare 还在内测，暂未对你开放。",
     "key_prefix_invalid": "请用 2 到 16 位字母或数字，以字母开头。",
     "key_prefix_reserved": "这个 Key 前缀是保留词，请换一个。",
     "key_prefix_taken": "这个 Key 前缀已被其他企业使用，请换一个。",
     "already_member": "这个账号已经属于一个企业。",
     "applicant_ineligible": "这个账号不能开通企业。",
-    "application_pending": "这个账号有一份企业申请正在审核。",
     "application_invalid": "请填写企业名称（2 到 128 个字符）。",
     "hosted_console": "这个控制台是 Modelflare 的一部分，不能解除连接。",
     "member_keys_off": "你们公司只允许企业主和管理员创建 Key，需要时请联系管理员。",
@@ -96,7 +94,7 @@
     "readonlyHint": "演示里不能做这个操作，开通企业账号后就能使用。",
     "selfHost": "自己部署一套",
     "start": "登录控制台",
-    "apply": "申请企业账号",
+    "apply": "创建企业",
     "adminView": "管理员视角",
     "memberView": "员工视角"
   },
@@ -886,7 +884,6 @@
       "not_a_member": "你的账号不是这家公司在 Modelflare 上的成员，请联系管理员添加。",
       "sso_failed": "公司账号登录没有成功。请重试，或请管理员检查登录设置。",
       "sso_unavailable": "这个登录方式已经不再可用。",
-      "teamflare_preview": "Teamflare 还在内测，暂未对你的企业开放。",
       "company_only": "你们公司要求用公司账号登录控制台，请改用公司账号登录。"
     },
     "signInWith": "用{{provider}}登录",
@@ -903,13 +900,13 @@
       "steps": {
         "signUp": {
           "title": "注册 Modelflare 账号",
-          "hint": "用邮箱就能注册。注册完第一次登录，会直接打开企业账号申请。",
+          "hint": "用邮箱就能注册，个人邮箱或公司邮箱都行。注册完第一次登录，会直接让你创建企业。",
           "link": "去注册"
         },
         "apply": {
-          "title": "申请企业账号",
-          "hint": "填写公司信息提交申请，审核通过后你就是企业主。",
-          "link": "去申请"
+          "title": "创建企业",
+          "hint": "填一份简短的公司资料就开通，不用审核，你就是企业主。",
+          "link": "去创建"
         },
         "signIn": {
           "title": "回到这里登录，也可以在 Modelflare 直接使用",
@@ -918,7 +915,7 @@
         }
       },
       "memberTitle": "是公司员工？",
-      "memberHint": "不用申请企业账号。请公司管理员在控制台里邀请你，按邀请邮件的提示加入后，用 Modelflare 账号登录即可。"
+      "memberHint": "不用自己创建。请公司管理员在控制台里邀请你，用已有的 Modelflare 账号或新注册一个接受邀请邮件即可。"
     }
   },
   "forms": {

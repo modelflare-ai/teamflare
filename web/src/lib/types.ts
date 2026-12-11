@@ -43,11 +43,11 @@ export interface Session {
   home_url?: string
   /** In the hosted demo: where to start for real. */
   start_url?: string
-  /** In the demo and before signing in: where to sign up and apply for an enterprise account. */
+  /** In the demo and before signing in: where to sign up and create an enterprise. */
   modelflare_url?: string
   /** On the hosted sign-in page: the demo to look around first. */
   demo_url?: string
-  /** A sign-in problem to show, such as teamflare_preview. */
+  /** A sign-in problem to show, such as not_a_member. */
   notice?: string
   /** Nobody has finished the first-run guide yet; it opens for administrators. */
   setup_pending?: boolean

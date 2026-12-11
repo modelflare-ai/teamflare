@@ -1,6 +1,6 @@
 ---
 import '../styles/global.css'
-import { alternates, GITHUB_URL, INDEXABLE, SITE, type Dict } from '../i18n'
+import { alternates, dicts, GITHUB_URL, LICENSE_URL, MODELFLARE_URL, SITE, type Dict } from '../i18n'
 
 interface Props {
   t: Dict
@@ -13,7 +13,23 @@ interface Props {
 
 const { t, title = t.meta.title, description = t.meta.description, schema = [], noindex = false } = Astro.props
 const canonical = SITE + t.path
-const image = SITE + '/og.png'
+const image = SITE + t.ogImage
+const otherLocales = Object.values(dicts)
+  .filter((d) => d.ogLocale !== t.ogLocale)
+  .map((d) => d.ogLocale)
+const publisher = {
+  '@type': 'Organization',
+  name: 'Modelflare',
+  url: MODELFLARE_URL,
+}
+const website = {
+  '@context': 'https://schema.org',
+  '@type': 'WebSite',
+  name: 'Teamflare',
+  url: SITE + '/',
+  inLanguage: t.htmlLang,
+  publisher,
+}
 const software = {
   '@context': 'https://schema.org',
   '@type': 'SoftwareApplication',
@@ -21,13 +37,19 @@ const software = {
   url: canonical,
   description,
   inLanguage: t.htmlLang,
+  image,
   applicationCategory: 'BusinessApplication',
+  applicationSubCategory: 'AI administration',
   operatingSystem: 'Linux, Docker',
-  license: 'https://www.apache.org/licenses/LICENSE-2.0',
+  isAccessibleForFree: true,
+  license: LICENSE_URL,
   codeRepository: GITHUB_URL,
+  sameAs: [GITHUB_URL],
+  featureList: t.features.items.map((f) => f.title).concat(t.masking.title),
+  publisher,
   offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
 }
-const graph = noindex ? [] : [software, ...schema]
+const graph = noindex ? [] : [website, software, ...schema]
 ---
 
 <!doctype html>
@@ -37,8 +59,7 @@ const graph = noindex ? [] : [software, ...schema]
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    {!INDEXABLE && <meta name="robots" content="noindex, nofollow" />}
-    {INDEXABLE && noindex && <meta name="robots" content="noindex" />}
+    {noindex && <meta name="robots" content="noindex" />}
     {!noindex && <link rel="canonical" href={canonical} />}
     {
       !noindex &&
@@ -46,7 +67,7 @@ const graph = noindex ? [] : [software, ...schema]
     }
     {!noindex && <link rel="alternate" hreflang="x-default" href={SITE + '/'} />}
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
-    {INDEXABLE && <link rel="sitemap" href="/sitemap-index.xml" />}
+    <link rel="sitemap" href="/sitemap-index.xml" />
     <meta name="theme-color" content="#ffffff" />
     <script is:inline>
       // Dark mode before the first paint. The console on this site reads the same setting.
@@ -67,11 +88,14 @@ const graph = noindex ? [] : [software, ...schema]
     <meta property="og:image" content={image} />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={t.ogImageAlt} />
     <meta property="og:locale" content={t.ogLocale} />
+    {otherLocales.map((l) => <meta property="og:locale:alternate" content={l} />)}
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     <meta name="twitter:image" content={image} />
+    <meta name="twitter:image:alt" content={t.ogImageAlt} />
 
     {graph.map((g) => <script is:inline type="application/ld+json" set:html={JSON.stringify(g)} />)}
   </head>

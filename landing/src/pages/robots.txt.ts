@@ -1,16 +1,13 @@
 import type { APIRoute } from 'astro'
-import { INDEXABLE, SITE } from '../i18n'
+import { SITE } from '../i18n'
 
-const open = `User-agent: *
+// The console is behind sign-in; the demo at /guest stays crawlable so the
+// web server's noindex header on it is seen.
+const robots = `User-agent: *
 Allow: /
+Disallow: /console
 
 Sitemap: ${SITE}/sitemap-index.xml
 `
 
-// Not public yet: keep every crawler out.
-const closed = `User-agent: *
-Disallow: /
-`
-
-export const GET: APIRoute = () =>
-  new Response(INDEXABLE ? open : closed, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })
+export const GET: APIRoute = () => new Response(robots, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } })

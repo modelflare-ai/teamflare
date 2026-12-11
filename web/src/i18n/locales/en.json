@@ -46,13 +46,11 @@
     "invite_email_pending": "An invitation to this email is already waiting.",
     "invalid_request": "The request is invalid.",
     "invalid_redaction_policy": "That rule is not valid. Check the pattern and try again.",
-    "teamflare_preview": "Teamflare is in private preview and isn't open to you yet.",
     "key_prefix_invalid": "Use 2 to 16 letters or digits, starting with a letter.",
     "key_prefix_reserved": "That key prefix is reserved. Choose another.",
     "key_prefix_taken": "Another enterprise already uses that key prefix. Choose another.",
     "already_member": "This account already belongs to an enterprise.",
     "applicant_ineligible": "This account cannot open an enterprise.",
-    "application_pending": "This account has an enterprise application under review.",
     "application_invalid": "Fill in the company name (2 to 128 characters).",
     "hosted_console": "This console is part of Modelflare and cannot be disconnected.",
     "member_keys_off": "Your company lets only its owner and admins create keys. Ask an admin for one.",
@@ -96,7 +94,7 @@
     "readonlyHint": "This can’t be done in the demo. Open an enterprise account to use it.",
     "selfHost": "Deploy your own",
     "start": "Sign in to the console",
-    "apply": "Get an enterprise account",
+    "apply": "Create an enterprise",
     "adminView": "Admin view",
     "memberView": "Employee view"
   },
@@ -897,7 +895,6 @@
       "not_a_member": "Your account isn't a member of this company on Modelflare. Ask an admin to add you.",
       "sso_failed": "Your company sign-in didn't work. Please try again, or ask an admin to check the sign-in settings.",
       "sso_unavailable": "This sign-in option is no longer set up.",
-      "teamflare_preview": "Teamflare is in private preview and isn't open to your enterprise yet.",
       "company_only": "Your company requires its own sign-in for this console. Sign in with your company account."
     },
     "signInWith": "Sign in with {{provider}}",
@@ -914,13 +911,13 @@
       "steps": {
         "signUp": {
           "title": "Create a Modelflare account",
-          "hint": "All you need is an email address. Your first sign-in after that opens the enterprise application.",
+          "hint": "All you need is an email address, personal or work. Your first sign-in after that offers to create your enterprise.",
           "link": "Sign up"
         },
         "apply": {
-          "title": "Apply for an enterprise account",
-          "hint": "Tell us about your company. Once approved, you are its owner.",
-          "link": "Apply"
+          "title": "Create your enterprise",
+          "hint": "Fill in a short form about your company and it opens at once, with no review. You are its owner.",
+          "link": "Create"
         },
         "signIn": {
           "title": "Sign in here, or use it on Modelflare",
@@ -929,7 +926,7 @@
         }
       },
       "memberTitle": "Joining your company’s console?",
-      "memberHint": "You don’t need an enterprise account. Ask an admin to invite you from the console, follow the invitation email, then sign in with your Modelflare account."
+      "memberHint": "You don’t need to create one. Ask an admin to invite you from the console, then accept the invitation email with the Modelflare account you already have, or a new one."
     }
   },
   "forms": {

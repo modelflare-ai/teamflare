@@ -481,7 +481,7 @@ type Session struct {
 	ModelflareURL string `json:"modelflare_url,omitempty"`
 	// DemoURL, on the hosted sign-in page, is the demo to look around first.
 	DemoURL string `json:"demo_url,omitempty"`
-	// Notice is a sign-in problem to show, such as teamflare_preview.
+	// Notice is a sign-in problem to show, such as not_a_member.
 	Notice string `json:"notice,omitempty"`
 	// SetupPending opens the first-run guide for an administrator.
 	SetupPending bool `json:"setup_pending,omitempty"`

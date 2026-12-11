@@ -5,15 +5,17 @@ export const zh: Dict = {
   htmlLang: 'zh-CN',
   ogLocale: 'zh_CN',
   path: '/zh/',
+  ogImage: '/og-zh.png',
+  ogImageAlt: 'Teamflare：让全公司都用上 AI，同时管得住。每人一个 Key、部门预算、公司账号登录、敏感信息脱敏。',
   modelflare: {
     home: 'https://modelflare.dev/zh',
     enterprise: 'https://modelflare.dev/zh/enterprise',
   },
-  setupGuide: '/blob/main/README.zh-CN.md#部署',
+  setupGuide: '/blob/main/README.zh-CN.md#-部署在自己的服务器',
   meta: {
-    title: 'Teamflare — 开源的企业 AI 管理后台',
+    title: 'Teamflare — 开源企业 AI 管理后台：员工 Key、部门预算、公司账号登录',
     description:
-      '给每位员工开通 Claude、GPT、Gemini：每人一个 Key、部门预算、公司账号登录、敏感信息自动脱敏。开源，可自部署。在线体验，无需注册。',
+      '开源的企业 AI 管理后台：每位员工一个 Key、部门预算、飞书 / 企业微信 / 钉钉 / Okta 登录与通讯录同步、敏感信息自动脱敏，管好 Claude、GPT、Gemini 的用量。可自部署，在线体验无需注册。',
   },
   nav: {
     features: '功能',
@@ -27,13 +29,13 @@ export const zh: Dict = {
     language: '切换语言',
   },
   hero: {
-    eyebrow: '开源 · 抢先体验',
+    eyebrow: '开源的企业 AI 管理后台',
     title: '让全公司都用上 AI，',
     titleAccent: '同时管得住。',
     subtitle:
       'Teamflare 是企业 AI 的管理后台：每位员工一个 Key，每个部门一份预算，用公司账号登录；API Key 和密码在到达模型之前就被脱敏。',
     primary: '在线体验',
-    apply: '申请企业账号',
+    apply: '创建企业',
     secondary: '查看 GitHub',
     note: '无需注册。演示用的是一家虚构公司的数据，改动不会保存。',
   },
@@ -130,10 +132,10 @@ export const zh: Dict = {
         body: '不用服务器，不用运维，升级由我们负责。',
         steps: [
           {
-            title: '申请企业账号',
-            body: '在 Modelflare 申请企业账号，开通后你就是企业主。',
+            title: '创建企业',
+            body: '在 Modelflare 填一份简短的资料就开通，不用审核，你就是企业主。',
             code: null,
-            link: { label: '去申请', to: 'apply' },
+            link: { label: '去创建', to: 'apply' },
           },
           {
             title: '打开控制台',
@@ -162,9 +164,9 @@ export const zh: Dict = {
           },
           {
             title: '连接 Modelflare',
-            body: '企业主登录 Modelflare 并授权，大约一分钟，不用找销售。还没有企业账号的话，先申请一个。',
+            body: '企业主登录 Modelflare 并授权，大约一分钟，不用找销售。还没有企业的话，先创建一个，一分钟就好。',
             code: null,
-            link: { label: '申请企业账号', to: 'apply' },
+            link: { label: '创建企业', to: 'apply' },
           },
           {
             title: '发 Key',
@@ -246,7 +248,19 @@ export const zh: Dict = {
       },
       {
         q: '现在能用吗？',
-        a: '完整的演示现在就能体验。接入你们自己的公司即将开放，在 GitHub 上关注仓库就能第一时间知道。',
+        a: '能。在 Modelflare 创建企业后，到 teamflare.dev/console 打开控制台；也可以部署在自己的服务器上，大约一分钟连上 Modelflare。想先看看，演示里用一家示例公司展示了全部页面。',
+      },
+      {
+        q: 'Teamflare 和 LiteLLM、New API 有什么区别？',
+        a: '它们是网关：代理由你们自己运行，每个请求都经过你们的服务器，各家模型厂商的账号也要自己开、自己管。Teamflare 不是网关，它管人员、预算和策略，员工的请求直接发往 Modelflare，Claude、GPT、Gemini 等模型共用一个余额。已经在用 New API 或 sub2api？在设置里接入，就能在同一个控制台里给成员建 Key、管 Key。',
+      },
+      {
+        q: '能配合 Claude Code、Codex、Cursor 使用吗？',
+        a: '能。每个人拿到自己的 Key，可以用在 Claude Code、Codex、Cursor、Cherry Studio，以及任何支持 OpenAI 或 Anthropic 兼容接口的应用里，用量记在本人和所在部门名下。',
+      },
+      {
+        q: '支持哪些公司账号登录？',
+        a: '飞书、Lark、企业微信、钉钉、Okta、Microsoft Entra ID、Google Workspace，以及任何 SAML 2.0 或 OIDC 身份源。Okta、Entra ID 等 SCIM 2.0 目录会主动推送变更；Google Workspace、飞书、Lark、企业微信、钉钉和 LDAP / AD 每小时同步一次，新员工自动开通，离职自动停用。',
       },
       {
         q: '可以二次开发吗？',

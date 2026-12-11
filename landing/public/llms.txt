@@ -1,0 +1,31 @@
+# Teamflare
+
+> Teamflare is the open-source AI admin console for companies. Admins give every employee their own key for Claude, GPT, Gemini, DeepSeek, Kimi and more, set department and personal budgets, sign people in with the company account, and mask API keys, passwords and personal data before a request reaches a model. Requests go straight to Modelflare; Teamflare never sees a prompt.
+
+Teamflare is not a gateway. It manages people, budgets and policies on top of Modelflare (https://modelflare.dev), where keys, billing and secret masking live. Companies already running New API or sub2api can connect them as extra channels.
+
+## Use it
+
+- [Live demo](https://teamflare.dev/guest/): the full console with a fictional company, no sign-up
+- [Hosted console](https://teamflare.dev/console/): sign in with a Modelflare account
+- [Create an enterprise](https://modelflare.dev/enterprise-partnership): opens at once, no review
+- [Source code and setup guide](https://github.com/modelflare-ai/teamflare): one Docker image, no database to run
+
+## Features
+
+- A key for every person; disabling a person stops all of their keys
+- Monthly budgets per department and per person: an email at 80%, a hard stop at 100%
+- Usage by department, person, model or day, exported as CSV; usage history imported from New API or sub2api
+- Sign-in with Okta, Microsoft Entra ID, Google Workspace, Feishu, Lark, WeCom, DingTalk, SAML 2.0 or OIDC; directory sync through SCIM 2.0, LDAP / AD and the platforms' directories
+- Alerts by email, signed webhook, Slack, Teams, Feishu, Lark, WeCom or DingTalk
+- Secret masking: placeholders before the model, real values restored in the reply, including streams and tool calls
+- Logs without request content, and an audit trail of every admin change
+- Plugins: a Go package for the API and a React module for the pages; AI adoption and cost advisor plugins included
+
+## License
+
+A modified Apache-2.0 license: any console you run or ship keeps the visible notice "Powered by Teamflare · Modelflare". Free, including commercial use.
+
+## Other languages
+
+- [简体中文](https://teamflare.dev/zh/)

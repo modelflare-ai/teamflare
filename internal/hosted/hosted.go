@@ -69,6 +69,10 @@ const (
 
 	userHeader      = "X-Modelflare-User"
 	signatureHeader = "X-Modelflare-Signature"
+	// enterpriseHeader is the workspace the person chose on modelflare.dev.
+	// The gateway sets it on every forwarded request; Modelflare checks the
+	// person belongs to it.
+	enterpriseHeader = "X-Modelflare-Enterprise"
 	// embedSkew is how old a forwarded request's signature may be.
 	embedSkew = 5 * time.Minute
 	// membershipTTL is how long who-belongs-where answers are reused, so a
@@ -299,10 +303,14 @@ func (h *Handler) membership(ctx context.Context, p modelflare.Person) (*modelfl
 }
 
 func personKey(p modelflare.Person) string {
+	key := "s:" + p.Subject
 	if p.UserID > 0 {
-		return "u:" + strconv.Itoa(p.UserID)
+		key = "u:" + strconv.Itoa(p.UserID)
 	}
-	return "s:" + p.Subject
+	if p.EnterpriseID > 0 {
+		key += ":e:" + strconv.Itoa(p.EnterpriseID)
+	}
+	return key
 }
 
 func (h *Handler) ServeHTTP(w http.ResponseWriter, r *http.Request) {
@@ -420,6 +428,9 @@ func (h *Handler) serveEmbedded(w http.ResponseWriter, r *http.Request, rest str
 		AlternateURL: h.cfg.PublicURL + consoleMount + "/",
 	}
 	person := modelflare.Person{UserID: userID}
+	if id, err := strconv.Atoi(r.Header.Get(enterpriseHeader)); err == nil && id > 0 {
+		person.EnterpriseID = id
+	}
 	m, err := h.membership(r.Context(), person)
 	if modelflare.IsCode(err, "member_not_found") {
 		h.noEnterprise(w, r, rest)
@@ -427,8 +438,6 @@ func (h *Handler) serveEmbedded(w http.ResponseWriter, r *http.Request, rest str
 	}
 	notice := ""
 	switch {
-	case err != nil && modelflare.IsCode(err, "teamflare_preview"):
-		notice = "teamflare_preview"
 	case err != nil:
 		slog.Error("membership lookup failed", "err", err)
 		notice = "upstream_error"
@@ -506,17 +515,17 @@ func (h *Handler) lobby(w http.ResponseWriter, r *http.Request, rest string, f h
 	}
 }
 
-// applyURL is where someone without an enterprise applies for one. An
-// enterprise is opened on Modelflare after review, never from the console.
+// applyURL is where someone without an enterprise creates one on
+// Modelflare, at once and without review, never from the console.
 func (h *Handler) applyURL() string { return h.cfg.ModelflareURL + "/enterprise-partnership" }
 
 // noEnterprise answers someone signed in to Modelflare who belongs to no
-// enterprise: pages send the whole window to the application on Modelflare
-// (a redirect would only move the frame), API calls are refused.
+// enterprise: pages send the whole window to Modelflare to create one (a
+// redirect would only move the frame), API calls are refused.
 func (h *Handler) noEnterprise(w http.ResponseWriter, r *http.Request, rest string) {
 	if strings.HasPrefix(rest, "/api/") {
 		writeError(w, plugin.Errorf(http.StatusForbidden, "no_enterprise",
-			"you are not in an enterprise yet; apply for one at %s", h.applyURL()))
+			"you are not in an enterprise yet; create one at %s", h.applyURL()))
 		return
 	}
 	w.Header().Set("Content-Type", "text/html; charset=utf-8")
@@ -619,9 +628,6 @@ func (h *Handler) callback(w http.ResponseWriter, r *http.Request) {
 	case modelflare.IsCode(err, "member_not_found"):
 		h.clearCookie(w, pendingCookie)
 		http.Redirect(w, r, h.applyURL(), http.StatusFound)
-		return
-	case modelflare.IsCode(err, "teamflare_preview"):
-		signinError(w, r, "teamflare_preview")
 		return
 	case err != nil:
 		slog.Error("sign-in membership lookup failed", "err", err)
