@@ -10,6 +10,7 @@ import {
   ChevronDown,
   ChevronsUpDown,
   Globe,
+  LifeBuoy,
   Link2,
   LogIn,
   LogOut,
@@ -259,11 +260,46 @@ function Sidebar(props: {
             </div>
           )
         })}
+        <SupportLink session={session} onNavigate={onNavigate} />
       </div>
       <AlternateLink session={session} className="mx-5 mb-2 lg:hidden" />
       <PoweredBy className="px-5 pb-2" />
       <AccountMenu session={session} viewing={viewing} onView={props.onView} />
     </nav>
+  )
+}
+
+/**
+ * Everyone, members included, can ask Modelflare for help. The support page
+ * opens in this enterprise's workspace on modelflare.dev, so what they send
+ * is filed as the enterprise's ticket; only they and Modelflare's support
+ * read it. Inside modelflare.dev it replaces this page, anywhere else it
+ * opens in a new tab.
+ */
+function SupportLink({ session, onNavigate }: { session: Session; onNavigate?: () => void }) {
+  const { t } = useTranslation()
+  if (!session.support_url) return null
+  return (
+    <div>
+      <div className="flex h-7 items-center px-2 text-[11px] font-medium tracking-[0.06em] text-faint uppercase">
+        {t('nav.sections.help')}
+      </div>
+      <ul className="space-y-0.5">
+        <li>
+          <a
+            href={session.support_url}
+            target={framed ? '_top' : '_blank'}
+            rel={framed ? undefined : 'noopener noreferrer'}
+            onClick={onNavigate}
+            className="group flex h-8 items-center gap-2.5 rounded-lg px-2 text-[13px] text-ink-soft transition-colors hover:bg-line-soft hover:text-ink"
+          >
+            <LifeBuoy className="size-4 shrink-0 text-muted group-hover:text-ink-soft" aria-hidden />
+            <span className="truncate">{t('nav.support')}</span>
+            {!framed && <ArrowUpRight className="ml-auto size-3.5 shrink-0 text-faint" aria-hidden />}
+          </a>
+        </li>
+      </ul>
+    </div>
   )
 }
 
@@ -289,6 +325,13 @@ function CompanyHeader({ session }: { session: Session }) {
     </div>
   )
 }
+
+/**
+ * Tags the links that send someone to sign up or create an enterprise on
+ * Modelflare, so its acquisition report credits Teamflare when they click.
+ * Nothing is sent from the console itself.
+ */
+const FROM_TEAMFLARE = 'utm_source=teamflare&utm_medium=console'
 
 const menuLabel = 'px-2.5 pt-1.5 pb-1 text-[11px] font-medium text-muted'
 const menuDivider = <div className="mx-1 my-1 h-px bg-line" />
@@ -581,7 +624,7 @@ function HostedSignIn({ session, error }: { session: Session; error: string | nu
   const { t } = useTranslation()
   const mf = session.modelflare_url
   // Modelflare's sign-up remembers ?redirect and opens it at the first sign-in.
-  const signUp = mf && `${mf}/sign-up?redirect=${encodeURIComponent('/enterprise-partnership')}`
+  const signUp = mf && `${mf}/sign-up?redirect=${encodeURIComponent('/enterprise-partnership')}&${FROM_TEAMFLARE}`
   return (
     <div className="flex min-h-screen flex-col items-center justify-center gap-4 bg-canvas px-4 py-10">
       <div className="grid w-full max-w-3xl overflow-hidden rounded-2xl border border-line bg-surface shadow-[var(--shadow-card)] md:grid-cols-[1.05fr_1fr]">
@@ -640,7 +683,7 @@ function HostedSignIn({ session, error }: { session: Session; error: string | nu
               icon={Building2}
               title={t('auth.hosted.steps.apply.title')}
               hint={t('auth.hosted.steps.apply.hint')}
-              href={mf && `${mf}/enterprise-partnership`}
+              href={mf && `${mf}/enterprise-partnership?${FROM_TEAMFLARE}`}
               link={t('auth.hosted.steps.apply.link')}
             />
             <FirstStep
@@ -788,7 +831,7 @@ function GuestBanner({ session, onConnect }: { session: Session; onConnect: () =
       </a>
       {session.modelflare_url && (
         <a
-          href={`${session.modelflare_url}/enterprise-partnership`}
+          href={`${session.modelflare_url}/enterprise-partnership?${FROM_TEAMFLARE}`}
           className="inline-flex h-8 items-center gap-1.5 rounded-lg bg-flare px-3 text-[13px] font-medium text-flare-fg hover:brightness-95"
         >
           {t('guest.apply')}

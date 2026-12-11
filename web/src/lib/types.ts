@@ -47,6 +47,11 @@ export interface Session {
   modelflare_url?: string
   /** On the hosted sign-in page: the demo to look around first. */
   demo_url?: string
+  /**
+   * Modelflare's support page, opened in this enterprise's workspace so that
+   * what people send there is filed as the enterprise's ticket.
+   */
+  support_url?: string
   /** A sign-in problem to show, such as not_a_member. */
   notice?: string
   /** Nobody has finished the first-run guide yet; it opens for administrators. */

@@ -481,6 +481,10 @@ type Session struct {
 	ModelflareURL string `json:"modelflare_url,omitempty"`
 	// DemoURL, on the hosted sign-in page, is the demo to look around first.
 	DemoURL string `json:"demo_url,omitempty"`
+	// SupportURL is Modelflare's support page, opened in this enterprise's
+	// workspace so that what people send there is filed as the
+	// enterprise's ticket.
+	SupportURL string `json:"support_url,omitempty"`
 	// Notice is a sign-in problem to show, such as not_a_member.
 	Notice string `json:"notice,omitempty"`
 	// SetupPending opens the first-run guide for an administrator.
@@ -488,6 +492,19 @@ type Session struct {
 	// Viewers are, in the demo, the people a guest can look at it as: the
 	// owner, then an ordinary member.
 	Viewers []plugin.Actor `json:"viewers,omitempty"`
+}
+
+// supportURL is the support page of the Modelflare at base, opened in the
+// workspace of enterpriseID (none for 0, as in the demo).
+func supportURL(base string, enterpriseID int) string {
+	base = strings.TrimRight(base, "/")
+	if base == "" {
+		return ""
+	}
+	if enterpriseID <= 0 {
+		return base + "/support-tickets"
+	}
+	return base + "/support-tickets?workspace=" + idString(enterpriseID)
 }
 
 // demoViewers are the demo company's owner and sample member, when the
@@ -512,6 +529,7 @@ func (s *Server) session(c *plugin.Call) (any, error) {
 			Mode: "guest", ReadOnly: true, CanConnect: !s.opts.DemoOnly, Workspace: ws, Version: s.opts.Version,
 			StartURL:      s.opts.StartURL,
 			ModelflareURL: s.opts.ModelflareURL,
+			SupportURL:    supportURL(s.opts.ModelflareURL, 0),
 		}
 		for _, m := range s.demoViewers(c.Context()) {
 			out.Viewers = append(out.Viewers, plugin.Actor{MemberID: m.ID, Name: m.Name, Role: m.Role, Via: "demo"})
@@ -525,6 +543,7 @@ func (s *Server) session(c *plugin.Call) (any, error) {
 	out := Session{
 		Mode: "admin", Workspace: ws, User: c.Actor, Version: s.opts.Version, ConsoleURL: conn.InstanceURL,
 		Hosted: s.hosted(), Embedded: f.Identity != nil, AlternateURL: f.AlternateURL, HomeURL: f.HomeURL,
+		SupportURL: supportURL(conn.ModelflareURL, conn.EnterpriseID),
 	}
 	switch {
 	case c.Actor == nil:

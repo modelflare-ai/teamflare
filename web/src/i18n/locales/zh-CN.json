@@ -141,7 +141,8 @@
       "insights": "洞察",
       "security": "安全",
       "settings": "配置",
-      "me": "我的"
+      "me": "我的",
+      "help": "帮助"
     },
     "overview": "概览",
     "members": "成员",
@@ -156,7 +157,8 @@
     "plugins": "插件",
     "me": "我的 AI",
     "settings": "设置",
-    "creations": "作品"
+    "creations": "作品",
+    "support": "工单支持"
   },
   "roles": {
     "owner": "所有者",

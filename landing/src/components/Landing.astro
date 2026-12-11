@@ -1,5 +1,5 @@
 ---
-import { CONSOLE_URL, DEMO_URL, GITHUB_URL, LICENSE_URL, MODELFLARE_APPLY_URL, type Dict } from '../i18n'
+import { CONSOLE_URL, DEMO_URL, fromTeamflare, GITHUB_URL, LICENSE_URL, MODELFLARE_APPLY_URL, type Dict } from '../i18n'
 import ConsoleMock from './ConsoleMock.astro'
 import GitHubMark from './GitHubMark.astro'
 import Icon from './Icon.astro'
@@ -323,7 +323,7 @@ const pluginCode = [
               <p class="mt-3 leading-7 text-ink-soft">{item.a}</p>
               {item.link && (
                 <a
-                  href={t.modelflare.home}
+                  href={fromTeamflare(t.modelflare.home)}
                   class="mt-2 inline-flex items-center gap-1.5 text-sm font-medium text-flare-ink hover:underline"
                 >
                   {item.link}
@@ -380,8 +380,8 @@ const pluginCode = [
       <ul class="mt-3 space-y-2 text-sm text-ink-soft">
         <li><a href={GITHUB_URL} class="hover:text-ink">{t.footer.github}</a></li>
         <li><a href={LICENSE_URL} class="hover:text-ink">{t.footer.license}</a></li>
-        <li><a href={t.modelflare.home} class="hover:text-ink">{t.footer.modelflare}</a></li>
-        <li><a href={t.modelflare.enterprise} class="hover:text-ink">{t.footer.enterprise}</a></li>
+        <li><a href={fromTeamflare(t.modelflare.home)} class="hover:text-ink">{t.footer.modelflare}</a></li>
+        <li><a href={fromTeamflare(t.modelflare.enterprise)} class="hover:text-ink">{t.footer.enterprise}</a></li>
       </ul>
     </div>
   </div>

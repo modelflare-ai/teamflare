@@ -1,5 +1,6 @@
 ---
 import '../styles/global.css'
+import Arrival from '../components/Arrival.astro'
 import { alternates, dicts, GITHUB_URL, LICENSE_URL, MODELFLARE_URL, SITE, type Dict } from '../i18n'
 
 interface Props {
@@ -101,5 +102,6 @@ const graph = noindex ? [] : [website, software, ...schema]
   </head>
   <body>
     <slot />
+    <Arrival />
   </body>
 </html>

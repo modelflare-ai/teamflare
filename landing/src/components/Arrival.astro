@@ -1,0 +1,101 @@
+---
+/*
+ * Counts a visit to this website in Modelflare's acquisition report, the way
+ * modelflare.dev counts its own: anonymous, first party, once per tab. The
+ * count carries the page, the campaign tags on the link and the site that
+ * sent the visitor; Modelflare files it under "Teamflare website" from the
+ * request's origin. Nothing identifies a person. A browser that sends Do Not
+ * Track or Global Privacy Control is counted without a visitor ID, and pages
+ * kept out of search (the 404 page) are not counted.
+ *
+ * Only this website counts visits. The console, hosted or self-hosted,
+ * reports nothing.
+ */
+---
+
+<script>
+  const ENDPOINT = 'https://modelflare.dev/api/acquisition/arrivals'
+  const VISITOR_KEY = 'tf_arrival_visitor'
+  const SENT_KEY = 'tf_arrival_sent'
+  // Modelflare's reports use Beijing days; the visitor ID turns over with them.
+  const REPORT_UTC_OFFSET_MS = 8 * 60 * 60 * 1000
+  const TAGS = ['utm_source', 'utm_medium', 'utm_campaign', 'utm_content', 'utm_term'] as const
+
+  function makeId(): string {
+    if (typeof crypto !== 'undefined' && typeof crypto.randomUUID === 'function') return crypto.randomUUID()
+    return `arr-${Date.now()}-${Math.random().toString(36).slice(2)}`
+  }
+
+  function optedOut(): boolean {
+    const nav = navigator as Navigator & { globalPrivacyControl?: boolean }
+    return nav.globalPrivacyControl === true || navigator.doNotTrack === '1'
+  }
+
+  function dailyVisitorId(): string {
+    try {
+      const day = new Date(Date.now() + REPORT_UTC_OFFSET_MS).toISOString().slice(0, 10)
+      const [storedDay, storedId] = (localStorage.getItem(VISITOR_KEY) ?? '').split(':')
+      if (storedDay === day && storedId) return storedId
+      const id = makeId()
+      localStorage.setItem(VISITOR_KEY, `${day}:${id}`)
+      return id
+    } catch {
+      return ''
+    }
+  }
+
+  // Another tab, a reload or moving between the languages is the same visit.
+  function firstInTab(): boolean {
+    try {
+      if (sessionStorage.getItem(SENT_KEY)) return false
+      sessionStorage.setItem(SENT_KEY, '1')
+    } catch {
+      // Without storage every page load counts.
+    }
+    return true
+  }
+
+  function referrerHost(): string {
+    try {
+      const host = document.referrer ? new URL(document.referrer).hostname.toLowerCase() : ''
+      return host === location.hostname ? '' : host
+    } catch {
+      return ''
+    }
+  }
+
+  function count() {
+    if (navigator.webdriver === true) return
+    if (document.querySelector('meta[name="robots"][content*="noindex"]')) return
+    if (!firstInTab()) return
+    const params = new URLSearchParams(location.search)
+    const body: Record<string, string> = {
+      event_id: makeId(),
+      event_type: 'landing',
+      visitor_id: optedOut() ? '' : dailyVisitorId(),
+      landing_path: location.pathname.length <= 255 ? location.pathname : '',
+      referrer_host: referrerHost(),
+    }
+    for (const key of TAGS) {
+      const value = params.get(key)?.trim()
+      if (value) body[key] = value.slice(0, 255)
+    }
+    if (params.has('gclid') || params.has('gbraid') || params.has('wbraid')) body.click_id = 'google'
+    else if (params.has('twclid')) body.click_id = 'x'
+    // Sent as plain text across origins: the count needs no answer, so there
+    // is nothing to preflight, and no cookie goes with it.
+    void fetch(ENDPOINT, {
+      method: 'POST',
+      mode: 'no-cors',
+      credentials: 'omit',
+      keepalive: true,
+      body: JSON.stringify(body),
+    }).catch(() => {
+      // Counting is best effort and never affects the page.
+    })
+  }
+
+  const page = document as Document & { prerendering?: boolean }
+  if (page.prerendering) page.addEventListener('prerenderingchange', count, { once: true })
+  else count()
+</script>

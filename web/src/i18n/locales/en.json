@@ -141,7 +141,8 @@
       "insights": "Insights",
       "security": "Security",
       "settings": "Configure",
-      "me": "Me"
+      "me": "Me",
+      "help": "Help"
     },
     "overview": "Overview",
     "members": "Members",
@@ -156,7 +157,8 @@
     "plugins": "Plugins",
     "me": "My AI access",
     "settings": "Settings",
-    "creations": "Creations"
+    "creations": "Creations",
+    "support": "Support tickets"
   },
   "roles": {
     "owner": "Owner",
